@@ -112,7 +112,7 @@ ol,ul{list-style:none}
 .slug .c{grid-column:7/10}
 .slug .e{grid-column:10/13;justify-self:end}
 .top{position:relative;z-index:2}
-.top nav{grid-column:9/13;justify-self:end}
+.top nav{grid-column:4/13;justify-self:end}
 .top nav ul{display:flex;gap:clamp(14px,2vw,30px)}
 .top nav .num{color:var(--mute);margin-left:.3em}
 .top nav a:hover .num{color:inherit}
@@ -179,7 +179,14 @@ a:hover .fr:has(img)::before,a:focus-visible .fr:has(img)::before,.fr.is-colour:
 .svc .m{max-width:9ch;min-height:2.12em}
 .svc .note{max-width:30ch}
 
-/* 03: talks */
+/* 03: experience — ruled like the register, but rows are not links */
+.xrow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center}
+.xrow .yr{grid-column:1/3;align-self:stretch;display:flex;align-items:center;gap:.6em;padding-block:16px;border-right:1px solid var(--ink)}
+.xrow .role{grid-column:3/7}
+.xrow .co{grid-column:7/10}
+.xrow .loc{grid-column:10/13;color:var(--mute)}
+
+/* 04: talks */
 .talks{row-gap:40px;align-items:start}
 .talks-frame{grid-column:1/7;display:block}
 .talks-frame .fr{--r:16/9}
@@ -187,7 +194,7 @@ a:hover .fr:has(img)::before,a:focus-visible .fr:has(img)::before,.fr.is-colour:
 .talks-body .m{max-width:24ch}
 .talks-body .note{max-width:34ch}
 
-/* 04: about + contact */
+/* 05: about + contact */
 .about{row-gap:40px;align-items:start}
 .turn{grid-column:1/7;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap)}
 .turn .fr{--r:4/5}
@@ -284,6 +291,11 @@ html.js [data-rise]:not(.is-ready){opacity:0}
   .reg-foot .e{display:none}
   .svc{grid-column:1/5}
   .svc .m{max-width:none;min-height:0}
+  .xrow{grid-template-columns:76px minmax(0,1fr);column-gap:14px}
+  .xrow .yr{grid-column:1;grid-row:1/4;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+  .xrow .role{grid-column:2;grid-row:1;padding-top:14px}
+  .xrow .co{grid-column:2;grid-row:2;padding-top:4px}
+  .xrow .loc{grid-column:2;grid-row:3;padding-bottom:14px}
   .talks-frame,.talks-body{grid-column:1/5}
   .turn,.turn-note,.bio,.tbl,.about-contact{grid-column:1/5}
   .ways .a,.ways .c{grid-column:1/5}
@@ -317,8 +329,9 @@ html.js [data-rise]:not(.is-ready){opacity:0}
         <ul>
           <li><a class="inv" href="#works">Works<span class="num" aria-hidden="true">01</span></a></li>
           <li><a class="inv" href="#services">Services<span class="num" aria-hidden="true">02</span></a></li>
-          <li><a class="inv" href="#talks">Talks<span class="num" aria-hidden="true">03</span></a></li>
-          <li><a class="inv" href="#about">About<span class="num" aria-hidden="true">04</span></a></li>
+          <li><a class="inv" href="#experience">Experience<span class="num" aria-hidden="true">03</span></a></li>
+          <li><a class="inv" href="#talks">Talks<span class="num" aria-hidden="true">04</span></a></li>
+          <li><a class="inv" href="#about">About<span class="num" aria-hidden="true">05</span></a></li>
         </ul>
       </nav>
       <button class="menu-btn k" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open>Menu</button>
@@ -334,7 +347,7 @@ html.js [data-rise]:not(.is-ready){opacity:0}
   <!-- SHEET 01 · WORKS -->
   <section class="sec wrap" id="works" aria-labelledby="works-title">
     <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">01</span></span><span class="b mute">Register of works</span><span class="c mute num">06 entries</span><span class="e mute num">2024—2026</span></div>
-    <span class="edge k" aria-hidden="true">Sheet 01 / 04</span>
+    <span class="edge k" aria-hidden="true">Sheet 01 / 05</span>
     <div class="head grid">
       <h2 class="d" id="works-title" data-rise>Works</h2>
       <p class="pv">selected, newest first</p>
@@ -361,7 +374,7 @@ html.js [data-rise]:not(.is-ready){opacity:0}
   <!-- SHEET 02 · SERVICES -->
   <section class="sec wrap" id="services" aria-labelledby="services-title">
     <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">02</span></span><span class="b mute">What I do</span><span class="c mute num">04 entries</span><span class="e mute">Stills and animation</span></div>
-    <span class="edge k" aria-hidden="true">Sheet 02 / 04</span>
+    <span class="edge k" aria-hidden="true">Sheet 02 / 05</span>
     <div class="head grid">
       <h2 class="d" id="services-title" data-rise>Services</h2>
     </div>
@@ -373,10 +386,26 @@ html.js [data-rise]:not(.is-ready){opacity:0}
     </ol>
   </section>
 
-  <!-- SHEET 03 · TALKS -->
+  <!-- SHEET 03 · EXPERIENCE -->
+  <section class="sec wrap" id="experience" aria-labelledby="experience-title">
+    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">03</span></span><span class="b mute">Studios</span><span class="c mute num">04 entries</span><span class="e mute num">2019—now</span></div>
+    <span class="edge k" aria-hidden="true">Sheet 03 / 05</span>
+    <div class="head grid">
+      <h2 class="d" id="experience-title" data-rise>Experience</h2>
+      <p class="pv">full-time, newest first</p>
+    </div>
+    <ol class="reg">
+      <li class="xrow"><span class="yr k num"><span>2024</span> <span>— <span class="bx">now</span></span></span> <h3 class="role m">Lead 3D artist</h3> <span class="co k">Apex Development</span> <span class="loc k">Tashkent, Uzbekistan</span></li>
+      <li class="xrow"><span class="yr k num"><span>2022</span> <span>— 2024</span></span> <h3 class="role m">3D generalist</h3> <span class="co k">Binyan Studios</span> <span class="loc k">Melbourne, Australia</span></li>
+      <li class="xrow"><span class="yr k num"><span>2021</span> <span>— 2022</span></span> <h3 class="role m">3D generalist</h3> <span class="co k">Marygold Studio</span> <span class="loc k">Lviv, Ukraine</span></li>
+      <li class="xrow"><span class="yr k num"><span>2019</span> <span>— 2021</span></span> <h3 class="role m">3D generalist</h3> <span class="co k">ace.uz</span> <span class="loc k">Tashkent, Uzbekistan</span></li>
+    </ol>
+  </section>
+
+  <!-- SHEET 04 · TALKS -->
   <section class="sec wrap" id="talks" aria-labelledby="talks-title">
-    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">03</span></span><span class="b mute">In conversation</span><span class="c mute num">YouTube</span><span class="e mute">@KNJIPODCAST</span></div>
-    <span class="edge k" aria-hidden="true">Sheet 03 / 04</span>
+    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">04</span></span><span class="b mute">In conversation</span><span class="c mute num">YouTube</span><span class="e mute">@KNJIPODCAST</span></div>
+    <span class="edge k" aria-hidden="true">Sheet 04 / 05</span>
     <div class="head grid">
       <h2 class="d" id="talks-title" data-rise>Talks</h2>
       <p class="pv">the podcast</p>
@@ -393,10 +422,10 @@ html.js [data-rise]:not(.is-ready){opacity:0}
     </div>
   </section>
 
-  <!-- SHEET 04 · ABOUT + CONTACT -->
+  <!-- SHEET 05 · ABOUT + CONTACT -->
   <section class="sec wrap" id="about" aria-labelledby="about-title">
-    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">04</span></span><span class="b mute">The author</span><span class="c mute">Turntable, 4 views</span><span class="e mute">Tashkent, UZ</span></div>
-    <span class="edge k" aria-hidden="true">Sheet 04 / 04</span>
+    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">05</span></span><span class="b mute">The author</span><span class="c mute">Turntable, 4 views</span><span class="e mute">Tashkent, UZ</span></div>
+    <span class="edge k" aria-hidden="true">Sheet 05 / 05</span>
     <div class="head grid">
       <h2 class="d" id="about-title" data-rise>About</h2>
       <p class="pv">pronounced “kenji”</p>
@@ -415,8 +444,8 @@ html.js [data-rise]:not(.is-ready){opacity:0}
       <dl class="tbl k">
         <div><dt>Based in</dt><dd>Tashkent, Uzbekistan</dd></div>
         <div><dt>Works</dt><dd>Worldwide, remote</dd></div>
-        <div><dt>Experience</dt><dd class="num">00 years</dd></div>
-        <div><dt>Tools</dt><dd>Your software</dd></div>
+        <div><dt>Experience</dt><dd class="num">7 years, since 2019</dd></div>
+        <div><dt>Tools</dt><dd>3ds Max, Corona, Phoenix FD, GrowFX</dd></div>
       </dl>
       <div class="about-contact" id="contact" aria-labelledby="contact-heading">
         <h3 class="sr-only" id="contact-heading">Contact</h3>
@@ -446,8 +475,9 @@ html.js [data-rise]:not(.is-ready){opacity:0}
     <ol>
       <li style="--i:0"><a class="d" href="#works" data-menu-link><span class="k num">01</span>Works</a></li>
       <li style="--i:1"><a class="d" href="#services" data-menu-link><span class="k num">02</span>Services</a></li>
-      <li style="--i:2"><a class="d" href="#talks" data-menu-link><span class="k num">03</span>Talks</a></li>
-      <li style="--i:3"><a class="d" href="#about" data-menu-link><span class="k num">04</span>About</a></li>
+      <li style="--i:2"><a class="d" href="#experience" data-menu-link><span class="k num">03</span>Experience</a></li>
+      <li style="--i:3"><a class="d" href="#talks" data-menu-link><span class="k num">04</span>Talks</a></li>
+      <li style="--i:4"><a class="d" href="#about" data-menu-link><span class="k num">05</span>About</a></li>
     </ol>
     <div class="menu-foot k">
       <a href="mailto:hello@knji.art">hello@knji.art</a>
