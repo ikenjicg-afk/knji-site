@@ -180,7 +180,15 @@ a:hover .fr:has(img)::before,a:focus-visible .fr:has(img)::before,.fr.is-colour:
 .svc .m{max-width:9ch;min-height:2.12em}
 .svc .note{max-width:30ch}
 
-/* 03: about */
+/* 03: talks */
+.talks{row-gap:40px;align-items:start}
+.talks-frame{grid-column:1/7;display:block}
+.talks-frame .fr{--r:16/9}
+.talks-body{grid-column:7/13;display:grid;gap:16px;align-content:start;padding-top:6px}
+.talks-body .m{max-width:24ch}
+.talks-body .note{max-width:34ch}
+
+/* 04: about + contact */
 .about{row-gap:40px;align-items:start}
 .turn{grid-column:1/7;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap)}
 .turn .fr{--r:4/5}
@@ -192,9 +200,7 @@ a:hover .fr:has(img)::before,a:focus-visible .fr:has(img)::before,.fr.is-colour:
 .tbl > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--gap);border-bottom:1px solid var(--ink)}
 .tbl dt{padding-block:10px;border-right:1px solid var(--ink);color:var(--mute)}
 .tbl dd{padding-block:10px}
-
-/* 04: contact */
-.contact .pv{padding-top:clamp(28px,4.4vw,72px)}
+.about-contact{grid-column:1/13;border-top:1px solid var(--rule-soft);padding-top:clamp(28px,4.4vw,72px)}
 .mail{display:inline-block;margin:.06em 0 0 -.06em;padding:.02em .06em .1em;font-size:min(11.4vw,var(--t-d));transition:background-color .12s var(--ease-out),color .12s var(--ease-out)}
 .mail:hover{background:var(--ink);color:var(--paper)}
 .ways{margin-top:clamp(24px,3vw,48px);border-top:1px solid var(--ink);padding-top:12px;row-gap:20px;align-items:start}
@@ -285,7 +291,8 @@ html.js [data-rise]:not(.is-ready){opacity:0}
   .reg-foot .e{display:none}
   .svc{grid-column:1/5}
   .svc .m{max-width:none;min-height:0}
-  .turn,.turn-note,.bio,.tbl{grid-column:1/5}
+  .talks-frame,.talks-body{grid-column:1/5}
+  .turn,.turn-note,.bio,.tbl,.about-contact{grid-column:1/5}
   .ways .a,.ways .c{grid-column:1/5}
   .ways .e{grid-column:1/5;justify-self:start;text-align:left}
   .colophon .a{grid-column:1/5}
@@ -320,8 +327,8 @@ html.js [data-rise]:not(.is-ready){opacity:0}
         <ul>
           <li><a class="inv" href="#works">Works<span class="num" aria-hidden="true">01</span></a></li>
           <li><a class="inv" href="#services">Services<span class="num" aria-hidden="true">02</span></a></li>
-          <li><a class="inv" href="#about">About<span class="num" aria-hidden="true">03</span></a></li>
-          <li><a class="inv" href="#contact">Contact<span class="num" aria-hidden="true">04</span></a></li>
+          <li><a class="inv" href="#talks">Talks<span class="num" aria-hidden="true">03</span></a></li>
+          <li><a class="inv" href="#about">About<span class="num" aria-hidden="true">04</span></a></li>
         </ul>
       </nav>
       <button class="menu-btn k" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open>Menu</button>
@@ -396,10 +403,30 @@ html.js [data-rise]:not(.is-ready){opacity:0}
     </ol>
   </section>
 
-  <!-- SHEET 03 · ABOUT -->
-  <section class="sec wrap" id="about" aria-labelledby="about-title">
-    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">03</span></span><span class="b mute">The author</span><span class="c mute">Turntable, 4 views</span><span class="e mute">Tashkent, UZ</span></div>
+  <!-- SHEET 03 · TALKS -->
+  <section class="sec wrap" id="talks" aria-labelledby="talks-title">
+    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">03</span></span><span class="b mute">In conversation</span><span class="c mute num">YouTube</span><span class="e mute">@KNJIPODCAST</span></div>
     <span class="edge k" aria-hidden="true">Sheet 03 / 04</span>
+    <div class="head grid">
+      <h2 class="d" id="talks-title" data-rise>Talks</h2>
+      <p class="pv">the podcast</p>
+    </div>
+    <div class="talks grid">
+      <a class="talks-frame" href="https://www.youtube.com/@KNJIPODCAST/videos" target="_blank" rel="noopener" aria-label="Watch the podcast on YouTube">
+        <span class="fr" data-ph="Watch"></span>
+      </a>
+      <div class="talks-body">
+        <p class="m">Conversations on architecture, visualisation and the work behind the renders.</p>
+        <p class="note">Episodes on YouTube.</p>
+        <a class="btn k" href="https://www.youtube.com/@KNJIPODCAST/videos" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHEET 04 · ABOUT + CONTACT -->
+  <section class="sec wrap" id="about" aria-labelledby="about-title">
+    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">04</span></span><span class="b mute">The author</span><span class="c mute">Turntable, 4 views</span><span class="e mute">Tashkent, UZ</span></div>
+    <span class="edge k" aria-hidden="true">Sheet 04 / 04</span>
     <div class="head grid">
       <h2 class="d" id="about-title" data-rise>About</h2>
       <p class="pv">pronounced “kenji”</p>
@@ -421,20 +448,16 @@ html.js [data-rise]:not(.is-ready){opacity:0}
         <div><dt>Experience</dt><dd class="num">00 years</dd></div>
         <div><dt>Tools</dt><dd>Your software</dd></div>
       </dl>
-    </div>
-  </section>
-
-  <!-- SHEET 04 · CONTACT -->
-  <section class="sec contact wrap" id="contact" aria-labelledby="contact-title">
-    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">04</span></span><span class="b mute">Contact</span><span class="c mute">Tashkent <time class="num" data-clock>--:--</time></span><span class="e mute">GMT+5</span></div>
-    <span class="edge k" aria-hidden="true">Sheet 04 / 04</span>
-    <h2 class="sr-only" id="contact-title">Contact</h2>
-    <p class="pv">write to</p>
-    <a class="d mail" href="mailto:hello@knji.art" data-rise>hello@knji.art</a>
-    <div class="ways grid">
-      <p class="a note">Tell me about the project, the deadline and what the images are for.</p>
-      <p class="c k"><a class="inv" href="https://www.instagram.com/knji.knji/" rel="noopener">Instagram ↗</a></p>
-      <p class="e k mute">Remote, worldwide</p>
+      <div class="about-contact" id="contact" aria-labelledby="contact-heading">
+        <h3 class="sr-only" id="contact-heading">Contact</h3>
+        <p class="pv">write to</p>
+        <a class="d mail" href="mailto:hello@knji.art" data-rise>hello@knji.art</a>
+        <div class="ways grid">
+          <p class="a note">Tell me about the project, the deadline and what the images are for.</p>
+          <p class="c k"><a class="inv" href="https://www.instagram.com/knji.knji/" rel="noopener">Instagram ↗</a></p>
+          <p class="e k mute">Remote, worldwide</p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -454,8 +477,8 @@ html.js [data-rise]:not(.is-ready){opacity:0}
     <ol>
       <li style="--i:0"><a class="d" href="#works" data-menu-link><span class="k num">01</span>Works</a></li>
       <li style="--i:1"><a class="d" href="#services" data-menu-link><span class="k num">02</span>Services</a></li>
-      <li style="--i:2"><a class="d" href="#about" data-menu-link><span class="k num">03</span>About</a></li>
-      <li style="--i:3"><a class="d" href="#contact" data-menu-link><span class="k num">04</span>Contact</a></li>
+      <li style="--i:2"><a class="d" href="#talks" data-menu-link><span class="k num">03</span>Talks</a></li>
+      <li style="--i:3"><a class="d" href="#about" data-menu-link><span class="k num">04</span>About</a></li>
     </ol>
     <div class="menu-foot k">
       <a href="mailto:hello@knji.art">hello@knji.art</a>

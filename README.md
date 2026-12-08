@@ -15,7 +15,7 @@
 | `CNAME` | Домен `knji.art` для GitHub Pages — не удалять |
 | `.nojekyll` | GitHub отдаёт файлы как есть, без обработки Jekyll |
 | `robots.txt`, `sitemap.xml` | Для поисковиков |
-| `favicon.svg` | Временная иконка |
+| `favicon.svg` | Иконка — строчная «k» в стиле сайта (Helvetica/Arial, на бумажном фоне) |
 | `tools/site_check.py` | Ежедневная проверка живого сайта |
 | `.github/workflows/site-check.yml` | Запуск проверки в GitHub Actions |
 | `fonts/` | Fragment Mono (OFL) и заметка про Helvetica — см. `fonts/README.txt` |
@@ -36,5 +36,9 @@
 Пока один язык. Если сайт будет на нескольких языках, как tas3d (основная страница + `en/`, `uz/`),
 переносим из tas3d-site скрипт `tools/build_lang.py` и добавляем страницы в `PAGES` в `tools/site_check.py`.
 
+## Разделы
+Works, Services, Talks, About (контакты — почта и Instagram — внутри About, в самом низу листа).
+
 ## Ссылки
 - Instagram: https://www.instagram.com/knji.knji/
+- Подкаст (Talks), YouTube: https://www.youtube.com/@KNJIPODCAST/videos

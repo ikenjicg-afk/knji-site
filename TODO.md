@@ -46,7 +46,7 @@
 
 Решено:
 - [x] Только английский. Светлая тёплая бумага с зерном, чёрная краска.
-- [x] Разделы: Works, Services, About, Contact. Связь — почта и соцсети, без формы.
+- [x] Разделы: Works, Services, Talks, About. Contact слит внутрь About (одним листом, внизу). Talks — подкаст, ссылка на YouTube-канал. Связь — почта и соцсети, без формы.
 - [x] Helvetica + Fragment Mono (моно лежит в `fonts/`, лицензия OFL).
 - [x] Ничего не брать с сайта tas3d.
 
@@ -57,6 +57,7 @@
 - [ ] **Тексты-черновики, проверить:** «~~photographs~~ images of buildings that don’t exist yet», «Based in Tashkent, working worldwide», подписи в служебных строках.
 - [ ] **Услуги:** проверить 4 пункта (Exterior, Interior, Animation, Art direction) и тексты к ним.
 - [ ] **Контакты:** какая почта на сайте. Если `hello@knji.art` — включить бесплатную переадресацию Cloudflare Email Routing на личную почту. Нужны ли Telegram, Behance, ArtStation.
+- [ ] **Talks (подкаст):** пока на листе только рамка-заглушка и ссылка на канал. Если нужны обложки/названия выпусков — список эпизодов с картинкой и ссылкой на каждый, пришли.
 - [ ] **Шрифт:** купить веб-лицензию Helvetica (или Helvetica Now / Neue Haas Grotesk), положить файлы в `fonts/` и подключить `@font-face` (см. `fonts/README.txt`). До этого на Windows и Android вместо Helvetica показывается Arial.
 
 ## 7. Запуск
@@ -64,5 +65,6 @@
 - [ ] Когда появятся настоящие работы и тексты — убрать `<meta name="robots" content="noindex">` из `index.html`.
 - [ ] Рендеры: вместо `<span class="fr" data-ph="…"></span>` ставить `<span class="fr"><img src="media/…" alt="…" width="…" height="…" loading="lazy"></span>` — ксерокс-обработка и цвет при наведении уже в CSS.
 - [x] `404.html` в новом стиле.
-- [ ] Иконка сайта в новом стиле, `site.webmanifest`, мета-теги Open Graph (картинка для превью ссылок), обновить `sitemap.xml`.
+- [x] Иконка сайта в стиле проекта — строчная «k».
+- [ ] `site.webmanifest`, мета-теги Open Graph (картинка для превью ссылок), обновить `sitemap.xml`.
 - [ ] Почта `hello@knji.art` указана на сайте, но ещё не принимает письма: включить Cloudflare Email Routing (переадресация на личную почту) или заменить адрес.
