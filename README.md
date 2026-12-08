@@ -19,7 +19,7 @@
 | `tools/site_check.py` | Ежедневная проверка живого сайта |
 | `.github/workflows/site-check.yml` | Запуск проверки в GitHub Actions |
 | `fonts/` | Fragment Mono (OFL) и заметка про Helvetica — см. `fonts/README.txt` |
-| `media/` | Появится вместе с сайтом: рендеры, видео |
+| `media/` | `og-cover.png` — картинка превью для соцсетей/мессенджеров; дальше появятся рендеры, видео |
 
 ## Ежедневная проверка сайта
 Каждый день в 08:17 по Ташкенту GitHub будет запускать `tools/site_check.py`
@@ -38,6 +38,11 @@
 
 ## Разделы
 Works, Services, Talks, About (контакты — почта и Instagram — внутри About, в самом низу листа).
+
+## Превью ссылки (Open Graph)
+`index.html` содержит og:/twitter: мета-теги и картинку `media/og-cover.png` (1200×630) —
+так ссылка на knji.art выглядит при отправке в Telegram, WhatsApp, Slack и т.п.
+Картинка сгенерирована в том же стиле, что и сайт (знак knji, бумага, зерно).
 
 ## Ссылки
 - Instagram: https://www.instagram.com/knji.knji/

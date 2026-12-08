@@ -66,5 +66,6 @@
 - [ ] Рендеры: вместо `<span class="fr" data-ph="…"></span>` ставить `<span class="fr"><img src="media/…" alt="…" width="…" height="…" loading="lazy"></span>` — ксерокс-обработка и цвет при наведении уже в CSS.
 - [x] `404.html` в новом стиле.
 - [x] Иконка сайта в стиле проекта — строчная «k».
-- [ ] `site.webmanifest`, мета-теги Open Graph (картинка для превью ссылок), обновить `sitemap.xml`.
+- [x] Мета-теги Open Graph и Twitter Card + картинка для превью ссылок (`media/og-cover.png`, 1200×630, в стиле proof sheet — знак knji и строка «images of buildings that don't exist yet»).
+- [ ] `site.webmanifest`, обновить `sitemap.xml`.
 - [ ] Почта `hello@knji.art` указана на сайте, но ещё не принимает письма: включить Cloudflare Email Routing (переадресация на личную почту) или заменить адрес.
