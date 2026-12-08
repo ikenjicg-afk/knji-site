@@ -112,7 +112,6 @@ ol,ul{list-style:none}
 .slug .c{grid-column:7/10}
 .slug .e{grid-column:10/13;justify-self:end}
 .top{position:relative;z-index:2}
-.top .c{grid-column:7/9}
 .top nav{grid-column:9/13;justify-self:end}
 .top nav ul{display:flex;gap:clamp(14px,2vw,30px)}
 .top nav .num{color:var(--mute);margin-left:.3em}
@@ -136,7 +135,7 @@ a:hover .fr:has(img)::before,a:focus-visible .fr:has(img)::before,.fr.is-colour:
 
 /* sheet 00: cover -------------------------------------------------------- */
 .hero{position:relative;display:flex;flex-direction:column;min-height:100svh}
-.hero-main{flex:1;align-items:end;padding-top:clamp(24px,5vw,72px);--wm:calc(((100vw - 2 * var(--pad) - 11 * var(--gap)) * 7 / 12 + 6 * var(--gap)) / 1.66)}
+.hero-main{flex:1;align-items:end;padding-top:clamp(24px,5vw,72px);padding-bottom:clamp(16px,2.4vw,40px);--wm:calc(((100vw - 2 * var(--pad) - 11 * var(--gap)) * 7 / 12 + 6 * var(--gap)) / 1.66)}
 .wm{grid-column:1/8;font-weight:700;line-height:.8;white-space:nowrap;text-transform:lowercase;font-size:var(--wm);margin-left:-.035em;padding-bottom:.2em}
 .wm-in{display:inline-block;clip-path:inset(-.3em -.2em -.32em -.2em)}
 .wm .l{display:inline-block;margin-right:-.03em}
@@ -144,19 +143,6 @@ a:hover .fr:has(img)::before,a:focus-visible .fr:has(img)::before,.fr.is-colour:
 .ins{position:relative;display:inline-block;width:0;height:0;vertical-align:baseline}
 .ins-e{position:absolute;left:-.3em;bottom:2.78em;font-size:.2em;font-style:italic;font-weight:500;line-height:1;letter-spacing:0;transform-origin:20% 100%}
 .ins-c{position:absolute;left:-.04em;top:.035em;width:.05em;height:.04em;overflow:visible;transform-origin:50% 0}
-.intro{grid-column:10/13;display:grid;gap:18px;justify-items:start;padding-bottom:calc(var(--wm) * .2)}
-.intro .m{max-width:21ch}
-.intro .note{max-width:34ch}
-.strip{margin-top:clamp(28px,3.6vw,56px);padding-bottom:clamp(20px,2.4vw,32px)}
-.strip-head{border-top:1px solid var(--ink);padding-top:10px}
-.strip-head .a{grid-column:1/7}
-.strip-head .c{grid-column:7/10}
-.strip-head .e{grid-column:10/13;justify-self:end;display:flex}
-.frames{grid-column:1/10;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gap);margin-top:14px}
-.frames a{display:block}
-.frames .cap{display:flex;gap:.8em;margin-top:8px;white-space:nowrap}
-.frames .cap span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;padding-inline:4px;margin-inline:-4px;transition:background-color .12s var(--ease-out),color .12s var(--ease-out)}
-.frames a:hover .cap span,.frames a:focus-visible .cap span{background:var(--ink);color:var(--paper)}
 
 /* sheets 01–04 ----------------------------------------------------------- */
 .sec{position:relative;margin-top:clamp(72px,9vw,150px)}
@@ -223,7 +209,6 @@ a:hover .fr:has(img)::before,a:focus-visible .fr:has(img)::before,.fr.is-colour:
 
 /* colophon */
 .colophon{margin-top:clamp(72px,9vw,150px);padding-bottom:max(18px,env(safe-area-inset-bottom));border-top:1px solid var(--rule-soft);white-space:normal}
-.colophon .b{grid-column:4/10}
 .colophon .e{display:flex;align-items:center;gap:18px}
 
 /* the sheet that lies on top: one project ------------------------------- */
@@ -281,16 +266,11 @@ html.js [data-rise]:not(.is-ready){opacity:0}
   .slug .b{display:none}
   .slug .c{grid-column:3/5;justify-self:end}
   .slug .e{display:none}
-  .top .c,.top nav{display:none}
+  .top nav{display:none}
   .menu-btn{display:inline-flex;grid-column:3/5;justify-self:end;align-items:center;min-height:44px;margin-block:-12px}
-  .hero-main{row-gap:28px;align-items:start;padding-top:20px}
+  .hero-main{padding-top:20px}
   .hero-main{--wm:calc((100vw - 2 * var(--pad)) / 1.66)}
   .wm{grid-column:1/5;padding-bottom:.16em}
-  .intro{grid-column:1/5;padding-bottom:0}
-  .strip-head .a{grid-column:1/4}
-  .strip-head .c{display:none}
-  .strip-head .e{display:flex;grid-column:4/5}
-  .frames{grid-column:1/5;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
   .head .d{grid-column:1/5}
   .head .pv{grid-column:1/5;padding:10px 0 0}
   .edge{display:none}
@@ -309,7 +289,6 @@ html.js [data-rise]:not(.is-ready){opacity:0}
   .ways .a,.ways .c{grid-column:1/5}
   .ways .e{grid-column:1/5;justify-self:start;text-align:left}
   .colophon .a{grid-column:1/5}
-  .colophon .b{display:block;grid-column:1/5;padding-top:6px}
   .colophon .e{display:flex;grid-column:1/5;justify-self:stretch;justify-content:space-between;padding-top:14px}
   .sheet{width:100%;height:calc(100% - 12px);margin-top:12px}
   .sheet-bar .a{grid-column:1/4}
@@ -334,8 +313,6 @@ html.js [data-rise]:not(.is-ready){opacity:0}
   <section class="hero" aria-labelledby="hero-title" data-hero>
     <header class="top slug grid wrap k">
       <span class="a"><i class="cross" aria-hidden="true"></i><a class="inv" href="#top">knji.art</a></span>
-      <span class="b late">Tashkent <time class="num" data-clock>--:--</time></span>
-      <span class="c late num" data-date>--.--.----</span>
       <nav aria-label="Main" class="late">
         <ul>
           <li><a class="inv" href="#works">Works<span class="num" aria-hidden="true">01</span></a></li>
@@ -351,26 +328,6 @@ html.js [data-rise]:not(.is-ready){opacity:0}
       <h1 class="wm" id="hero-title" aria-label="Kenji, 3D visualisation artist" data-fit>
         <span class="wm-in" aria-hidden="true"><span class="l" style="--i:0">k</span><span class="ins"><i class="ins-e">e</i><svg class="ins-c" viewBox="0 0 10 8" aria-hidden="true"><path d="M1 7.4 5 1l4 6.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span><span class="l" style="--i:1">n</span><span class="l" style="--i:2">j</span><span class="l" style="--i:3">i</span></span>
       </h1>
-      <div class="intro late">
-        <p class="pv">cover sheet</p>
-        <p class="m"><s aria-hidden="true">Photographs</s> <i>Images</i> of buildings that don’t exist <span class="bx">yet.</span></p>
-        <p class="note">3D visualisation for architecture and interiors. Based in Tashkent, working worldwide.</p>
-        <a class="btn k" href="#contact">Start a project <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-
-    <div class="strip wrap late">
-      <div class="strip-head grid k"><span class="a">Selected frames</span><span class="c mute num">2024—2026</span><span class="e"><i class="cross" aria-hidden="true"></i></span></div>
-      <div class="grid">
-        <ol class="frames">
-          <li><a href="#work-01" data-work="work-01"><span class="fr" data-ph="3:2"></span><span class="cap k"><b class="num">01</b> <span>Project 01</span></span></a></li>
-          <li><a href="#work-02" data-work="work-02"><span class="fr" data-ph="3:2"></span><span class="cap k"><b class="num">02</b> <span>Project 02</span></span></a></li>
-          <li><a href="#work-03" data-work="work-03"><span class="fr" data-ph="3:2"></span><span class="cap k"><b class="num">03</b> <span>Project 03</span></span></a></li>
-          <li><a href="#work-04" data-work="work-04"><span class="fr" data-ph="3:2"></span><span class="cap k"><b class="num">04</b> <span>Project 04</span></span></a></li>
-          <li><a href="#work-05" data-work="work-05"><span class="fr" data-ph="3:2"></span><span class="cap k"><b class="num">05</b> <span>Project 05</span></span></a></li>
-          <li><a href="#work-06" data-work="work-06"><span class="fr" data-ph="3:2"></span><span class="cap k"><b class="num">06</b> <span>Project 06</span></span></a></li>
-        </ol>
-      </div>
     </div>
   </section>
 
@@ -477,7 +434,6 @@ html.js [data-rise]:not(.is-ready){opacity:0}
 
 <footer class="colophon slug grid wrap k">
   <span class="a">© 2026 Kenji</span>
-  <span class="b mute">Set in Helvetica and Fragment Mono</span>
   <span class="e"><a class="inv" href="#top">Back to top ↑</a><i class="cross" aria-hidden="true"></i></span>
 </footer>
 
@@ -495,9 +451,7 @@ html.js [data-rise]:not(.is-ready){opacity:0}
     </ol>
     <div class="menu-foot k">
       <a href="mailto:hello@knji.art">hello@knji.art</a>
-      <a href="https://www.instagram.com/knji.knji/" rel="noopener">Instagram ↗</a>
-      <span class="mute">Tashkent <time class="num" data-clock>--:--</time></span>
-    </div>
+      <a href="https://www.instagram.com/knji.knji/" rel="noopener">Instagram ↗</a>    </div>
   </div>
 </dialog>
 
@@ -514,16 +468,6 @@ html.js [data-rise]:not(.is-ready){opacity:0}
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
   function all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
-
-  /* slug: Tashkent time and today's date, as a proof would carry them */
-  var tf = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tashkent', hour: '2-digit', minute: '2-digit' });
-  var df = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tashkent', day: '2-digit', month: '2-digit', year: 'numeric' });
-  function tick() {
-    var now = new Date(), t = tf.format(now), d = df.format(now).replace(/\//g, '.');
-    all('[data-clock]').forEach(function (el) { el.textContent = t; });
-    all('[data-date]').forEach(function (el) { el.textContent = d; });
-  }
-  tick(); setInterval(tick, 15000);
 
   /* the wordmark fills its columns exactly, whatever font the device has */
   function fit() {
