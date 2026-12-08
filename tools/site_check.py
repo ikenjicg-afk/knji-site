@@ -54,7 +54,7 @@ def check_dns():
             ok('%s -> GitHub Pages %s' % (name, sorted(ips)))
         else:
             fail('%s points to %s, expected GitHub Pages %s' % (name, sorted(ips), sorted(GITHUB_PAGES_IPS)),
-                 'Домен %s ведёт не на GitHub (%s). Проверьте DNS-записи knji.art (A и CNAME www) у регистратора или в Cloudflare.' % (name, ', '.join(sorted(ips))))
+                 'Домен %s ведёт не на GitHub (%s). Проверьте записи в Cloudflare и NS-серверы в sayt.uz.' % (name, ', '.join(sorted(ips))))
 
 
 def check_redirect():

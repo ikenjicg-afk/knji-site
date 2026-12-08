@@ -1,36 +1,31 @@
 # Что нужно сделать для knji.art
 
-## 1. GitHub
-- [ ] Создать репозиторий `ikenjicg-afk/knji-site` — **Public** (на бесплатном аккаунте GitHub Pages работает только для публичных репозиториев), без README и .gitignore: они уже есть в основе.
-- [ ] Залить в него эту основу (ветка `main`).
-- [ ] Settings → Pages → Build and deployment: **Deploy from a branch**, ветка `main`, папка `/ (root)` → Save.
-- [ ] Подтвердить домен (защита от захвата домена): аватар → Settings → Pages → **Add a domain** → `knji.art`. GitHub покажет TXT-запись — добавить её в DNS (шаг 2) и нажать Verify.
-- [ ] Settings → Pages → Custom domain: `knji.art` → Save (файл `CNAME` в репозитории уже есть).
-
-## 2. DNS домена knji.art
-Делается там, где управляются DNS домена: у регистратора, где куплен knji.art, или в Cloudflare (как у tas3d.uz).
+## Как устроено (так же, как tas3d.uz)
+- **Домен** куплен в sayt.uz (регистратор Namecheap). В sayt.uz указаны только NS-серверы Cloudflare: `coleman.ns.cloudflare.com`, `kehlani.ns.cloudflare.com`.
+- **DNS** — в Cloudflare (аккаунт Ikenji.cg@gmail.com, тот же, где tas3d.uz). Все записи в режиме «DNS only» (серое облако): с прокси GitHub не выпустит сертификат.
+- **Сайт** — GitHub Pages из ветки `main` репозитория `ikenjicg-afk/knji-site`, домен задан файлом `CNAME`.
 
 | Тип | Имя | Значение |
 |---|---|---|
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
-| AAAA | `@` | `2606:50c0:8000::153` |
-| AAAA | `@` | `2606:50c0:8001::153` |
-| AAAA | `@` | `2606:50c0:8002::153` |
-| AAAA | `@` | `2606:50c0:8003::153` |
+| A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| AAAA | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
 | CNAME | `www` | `ikenjicg-afk.github.io` |
-| TXT | `_github-pages-challenge-ikenjicg-afk` | код из GitHub (шаг 1) |
+| TXT | `_github-pages-challenge-ikenjicg-afk` | код подтверждения домена из GitHub |
 
-- [ ] Удалить старые записи для `@` и `www`, которые ставит регистратор (парковка, переадресация): они будут мешать.
-- [ ] Если DNS в Cloudflare — у записей A, AAAA и CNAME выключить прокси (серое облако, «DNS only»), иначе GitHub не выпустит сертификат и проверка сайта будет падать.
-- AAAA-записи необязательны, но полезны (IPv6).
+## 1. GitHub
+- [x] Репозиторий `ikenjicg-afk/knji-site` (Public), основа залита в `main`.
+- [x] Settings → Pages: Deploy from a branch, `main`, `/ (root)`; Custom domain `knji.art`.
+- [ ] Подтвердить домен: аватар → Settings → Pages → knji.art → **Verify** (TXT-запись уже в DNS, GitHub должен её увидеть после обновления DNS).
+
+## 2. DNS
+- [x] knji.art добавлен в Cloudflare, записи из таблицы выше, все «DNS only».
+- [x] В sayt.uz прописаны NS Cloudflare (08.12.2026).
+- [ ] Cloudflare показывает домен как **Active** (обычно 1–2 часа после смены NS).
 
 ## 3. HTTPS
-- [ ] Дождаться, пока в Settings → Pages появится «DNS check successful» (обычно минуты, иногда до суток).
-- [ ] Когда сертификат выпущен — включить **Enforce HTTPS**.
-- [ ] Проверить: https://knji.art и https://www.knji.art открывают заглушку, http:// переводит на https://.
+- [ ] В Settings → Pages появилось «DNS check successful».
+- [ ] Сертификат выпущен — включить **Enforce HTTPS**.
+- [ ] https://knji.art и https://www.knji.art открывают сайт, http:// переводит на https://.
 
 ## 4. Проверка сайта
 - [ ] В `.github/workflows/site-check.yml` раскомментировать блоки `schedule` и `push`.
