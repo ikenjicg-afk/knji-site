@@ -1,45 +1,63 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>404 — KNJI</title>
+<title>404 — Kenji</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0e0e0e">
+<meta name="theme-color" content="#e8e6e0">
 <style>
-/* KNJI — page not found. Same look as the placeholder (index.html). */
-:root{--bg:#0e0e0e;--fg:#f1f1ee;--mute:#8b8b87;--line:#1c1c1c;--orange:#f0552a;--blue:#6b7fff;--pad:max(22px,env(safe-area-inset-left,0px));--padr:max(22px,env(safe-area-inset-right,0px));--gap:28px;color-scheme:dark}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:30px var(--padr) clamp(48px,6vw,96px) var(--pad);background:var(--bg);color:var(--fg);font-family:Helvetica,Arial,sans-serif;line-height:1.4;-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* knji.art — sheet not found. Same proof-sheet system as index.html:
+   print (Helvetica bold, lowercase), data (Fragment Mono capitals), proof (italic). */
+@font-face{font-family:"Fragment Mono";src:url(/fonts/fragment-mono-400.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+:root{--paper:#e8e6e0;--ink:#0f0f0f;--mute:#63615b;--pad:clamp(16px,2.8vw,40px);
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"Fragment Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease-out:cubic-bezier(.23,1,.32,1);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  padding:0 max(var(--pad),env(safe-area-inset-right)) max(clamp(24px,4vw,56px),env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));
+  background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.4;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.cols{position:fixed;inset:0;padding:0 var(--padr) 0 var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);pointer-events:none;z-index:0}
-.cols i{border-left:1px solid var(--line);border-right:1px solid var(--line)}
-.w{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
-.mark{font-size:clamp(18px,1.4vw,24px);letter-spacing:.02em}
-.big{margin-top:auto;padding-top:clamp(60px,10vw,160px);font-size:clamp(120px,31vw,560px);line-height:.78;letter-spacing:-.02em;margin-left:-.04em}
-h1{margin:clamp(36px,5vw,96px) 0 0;font-weight:400;font-size:clamp(28px,3.2vw,56px);line-height:1.05;letter-spacing:-.01em}
-p{margin:12px 0 0;max-width:42ch;color:var(--mute);font-size:clamp(16px,1.3vw,20px)}
-.home{display:inline-block;margin-top:clamp(28px,3vw,48px);color:var(--orange);font-size:clamp(22px,2.2vw,36px);transition:color .2s}
-.home:hover{color:var(--fg)}
-@media (max-width:900px){
-  :root{--gap:16px;--pad:max(16px,env(safe-area-inset-left,0px));--padr:max(16px,env(safe-area-inset-right,0px))}
-  body{padding-top:20px}
-  .cols{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .cols i:nth-child(n+5){display:none}
-}
+p,h1{margin:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+::selection{background:var(--ink);color:var(--paper)}
+.grain{position:fixed;inset:0;z-index:9;pointer-events:none;mix-blend-mode:multiply;opacity:.2;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.52'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.k{font-family:var(--mono);font-size:.75rem;line-height:1.5;letter-spacing:.1em;text-transform:uppercase}
+.note{font-family:var(--mono);font-size:.8125rem;line-height:1.6;letter-spacing:.01em;max-width:44ch}
+.pv{font-style:italic;font-weight:500;font-size:1.0625rem;line-height:1.2;letter-spacing:-.02em;text-transform:lowercase}
+.mute{color:var(--mute)}
+.cross{position:relative;display:inline-block;width:15px;height:15px;flex:none}
+.cross::before,.cross::after{content:"";position:absolute;background:currentColor}
+.cross::before{left:0;right:0;top:calc(50% - 1px);height:2px}
+.cross::after{top:0;bottom:0;left:calc(50% - 1px);width:2px}
+.inv{display:inline-block;padding:2px 6px;margin:-2px -6px;transition:background-color .12s var(--ease-out),color .12s var(--ease-out)}
+.inv:hover{background:var(--ink);color:var(--paper)}
+.slug{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;white-space:nowrap}
+.slug .a{display:flex;align-items:center;gap:14px}
+main{margin-top:auto;padding-top:clamp(48px,9vw,140px)}
+h1{font-weight:700;font-size:clamp(7.5rem,33vw,30rem);line-height:.78;letter-spacing:-.06em;margin:.08em 0 0 -.05em;font-variant-numeric:tabular-nums}
+.foot{display:grid;gap:18px;justify-items:start;margin-top:clamp(24px,3vw,48px);padding-top:12px;border-top:1px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:11px 14px 10px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);transition:background-color .12s var(--ease-out),color .12s var(--ease-out)}
+.btn:hover{background:transparent;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 </head>
 <body>
-<div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<main class="w">
-  <a class="mark" href="/">knji.art</a>
-  <div class="big" aria-hidden="true">404</div>
-  <h1>Страница не найдена</h1>
-  <p>Такой страницы на сайте нет. Возможно, ссылка устарела.</p>
-  <a class="home" href="/">На главную →</a>
+<div class="grain" aria-hidden="true"></div>
+<header class="slug k">
+  <span class="a"><i class="cross" aria-hidden="true"></i><a class="inv" href="/">knji.art</a></span>
+  <span class="mute">Sheet not found</span>
+</header>
+<main>
+  <p class="pv">this sheet is missing</p>
+  <h1>404</h1>
+  <div class="foot">
+    <p class="note">There is no such page on this site. The link may be out of date.</p>
+    <a class="btn k" href="/">Back to the cover <span aria-hidden="true">→</span></a>
+  </div>
 </main>
 </body>
 </html>

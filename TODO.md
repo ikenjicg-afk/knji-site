@@ -59,8 +59,10 @@
 - [ ] **Контакты:** какая почта на сайте. Если `hello@knji.art` — включить бесплатную переадресацию Cloudflare Email Routing на личную почту. Нужны ли Telegram, Behance, ArtStation.
 - [ ] **Шрифт:** купить веб-лицензию Helvetica (или Helvetica Now / Neue Haas Grotesk), положить файлы в `fonts/` и подключить `@font-face` (см. `fonts/README.txt`). До этого на Windows и Android вместо Helvetica показывается Arial.
 
-## 7. При запуске настоящего сайта
-- [ ] Слить ветку `design` в `main`.
-- [ ] Убрать `<meta name="robots" content="noindex">` из `index.html`.
+## 7. Запуск
+- [x] Дизайн выложен на knji.art 08.12.2026 (ветка `design` слита в `main`). Вместо работ, портрета и текстов о себе пока заглушки, поэтому страница закрыта от поисковиков (`noindex`).
+- [ ] Когда появятся настоящие работы и тексты — убрать `<meta name="robots" content="noindex">` из `index.html`.
 - [ ] Рендеры: вместо `<span class="fr" data-ph="…"></span>` ставить `<span class="fr"><img src="media/…" alt="…" width="…" height="…" loading="lazy"></span>` — ксерокс-обработка и цвет при наведении уже в CSS.
-- [ ] Добавить иконки и `site.webmanifest`, мета-теги Open Graph (картинка для превью ссылок), обновить `sitemap.xml` и `404.html` под светлый дизайн.
+- [x] `404.html` в новом стиле.
+- [ ] Иконка сайта в новом стиле, `site.webmanifest`, мета-теги Open Graph (картинка для превью ссылок), обновить `sitemap.xml`.
+- [ ] Почта `hello@knji.art` указана на сайте, но ещё не принимает письма: включить Cloudflare Email Routing (переадресация на личную почту) или заменить адрес.
