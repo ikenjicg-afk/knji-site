@@ -18,7 +18,8 @@
 | `favicon.svg` | Временная иконка |
 | `tools/site_check.py` | Ежедневная проверка живого сайта |
 | `.github/workflows/site-check.yml` | Запуск проверки в GitHub Actions |
-| `media/`, `fonts/` | Появятся вместе с сайтом: картинки, видео, шрифты |
+| `fonts/` | Fragment Mono (OFL) и заметка про Helvetica — см. `fonts/README.txt` |
+| `media/` | Появится вместе с сайтом: рендеры, видео |
 
 ## Ежедневная проверка сайта
 Каждый день в 08:17 по Ташкенту GitHub будет запускать `tools/site_check.py`
