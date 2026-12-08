@@ -1,4 +1,4 @@
-# Что нужно сделать для knji.art
+# knji.art: запуск и что осталось
 
 ## Как устроено (так же, как tas3d.uz)
 - **Домен** куплен в sayt.uz (регистратор Namecheap). В sayt.uz указаны только NS-серверы Cloudflare: `coleman.ns.cloudflare.com`, `kehlani.ns.cloudflare.com`.
@@ -15,21 +15,21 @@
 ## 1. GitHub
 - [x] Репозиторий `ikenjicg-afk/knji-site` (Public), основа залита в `main`.
 - [x] Settings → Pages: Deploy from a branch, `main`, `/ (root)`; Custom domain `knji.art`.
-- [ ] Подтвердить домен: аватар → Settings → Pages → knji.art → **Verify** (TXT-запись уже в DNS, GitHub должен её увидеть после обновления DNS).
+- [x] Домен knji.art подтверждён: аватар → Settings → Pages → Verified domains.
 
 ## 2. DNS
 - [x] knji.art добавлен в Cloudflare, записи из таблицы выше, все «DNS only».
 - [x] В sayt.uz прописаны NS Cloudflare (08.12.2026).
-- [ ] Cloudflare показывает домен как **Active** (обычно 1–2 часа после смены NS).
+- [x] Cloudflare активировал домен.
 
 ## 3. HTTPS
-- [ ] В Settings → Pages появилось «DNS check successful».
-- [ ] Сертификат выпущен — включить **Enforce HTTPS**.
-- [ ] https://knji.art и https://www.knji.art открывают сайт, http:// переводит на https://.
+- [x] В Settings → Pages: «DNS check successful».
+- [x] **Enforce HTTPS** включён.
+- [x] https://knji.art открывает сайт, www и http:// переводят на https://knji.art/.
 
 ## 4. Проверка сайта
-- [ ] В `.github/workflows/site-check.yml` раскомментировать блоки `schedule` и `push`.
-- [ ] Actions → Site check → Run workflow — должно быть зелёным.
+- [x] Ежедневная проверка включена (`.github/workflows/site-check.yml`).
+- [x] Actions → Site check — зелёный.
 
 ## 5. Решить до начала дизайна
 - [ ] **Языки:** как в tas3d (русский основной + английский и узбекский собираются скриптом) или английский основной?
