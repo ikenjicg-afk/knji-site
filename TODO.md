@@ -85,4 +85,5 @@
 - [ ] **2FA в GitHub** (Settings → Password and authentication) — сейчас выключена.
 - [ ] **2FA в Cloudflare** (Profile → Authentication) — сейчас выключена.
 - [ ] Автопродление домена у регистратора (оплачен до 08.12.2027).
-- [ ] По желанию, в Cloudflare DNS: SPF `v=spf1 -all`, DMARC `_dmarc` `v=DMARC1; p=reject`, CAA `0 issue "letsencrypt.org"`, DNSSEC.
+- [x] В Cloudflare DNS добавлены (09.12.2026): SPF `knji.art TXT "v=spf1 -all"`, DMARC `_dmarc TXT "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s"` — письма от имени @knji.art почтовики отклоняют; CAA `knji.art 0 issue "letsencrypt.org"` (Cloudflare сам дописывает в CAA свои центры сертификации — это нормально). **Если когда-нибудь понадобится почта на @knji.art** (Email Routing или сервис рассылки) — SPF и DMARC нужно будет поправить под него.
+- [ ] По желанию: DNSSEC (Cloudflare → DNS → Settings + запись DS у регистратора sayt.uz).
