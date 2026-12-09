@@ -196,8 +196,10 @@ a:hover .fr:has(img)::before,a:focus-visible .fr:has(img)::before,.fr.is-colour:
 
 /* 05: about + contact */
 .about{row-gap:40px;align-items:start}
-.turn{grid-column:1/7;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap)}
-.turn .fr{--r:4/5}
+.turn{grid-column:1/7;grid-row:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px var(--gap)}
+.turn .fr{--r:4/3}
+.turn .fr:hover img{filter:none}
+.turn .fr:hover::before{opacity:0}
 .turn .k{margin-top:8px}
 .turn-note{grid-column:1/7}
 .bio{grid-column:7/13;display:grid;gap:.7em}
@@ -298,6 +300,7 @@ html.js [data-rise]:not(.is-ready){opacity:0}
   .xrow .loc{grid-column:2;grid-row:3;padding-bottom:14px}
   .talks-frame,.talks-body{grid-column:1/5}
   .turn,.turn-note,.bio,.tbl,.about-contact{grid-column:1/5}
+  .turn{grid-row:auto}
   .ways .a,.ways .c{grid-column:1/5}
   .ways .e{grid-column:1/5;justify-self:start;text-align:left}
   .colophon .a{grid-column:1/5}
@@ -432,10 +435,10 @@ html.js [data-rise]:not(.is-ready){opacity:0}
     </div>
     <div class="about grid">
       <figure class="turn" aria-label="Portrait, four views">
-        <div><span class="fr" data-ph="Front"></span><p class="k num mute">000°</p></div>
-        <div><span class="fr" data-ph="3/4"></span><p class="k num mute">090°</p></div>
-        <div><span class="fr" data-ph="Side"></span><p class="k num mute">180°</p></div>
-        <div><span class="fr" data-ph="Back"></span><p class="k num mute">270°</p></div>
+        <div><span class="fr"><img src="media/about/kenji-front.jpg" width="960" height="720" alt="Kenji seen from above, standing on a concrete floor" loading="lazy" decoding="async"></span><p class="k num mute">000°</p></div>
+        <div><span class="fr"><img src="media/about/kenji-34.jpg" width="957" height="718" alt="Kenji in a cap and hoodie by a window, in side light" loading="lazy" decoding="async"></span><p class="k num mute">090°</p></div>
+        <div><span class="fr"><img src="media/about/kenji-side.jpg" width="957" height="718" alt="Kenji sitting on concrete steps against a peeling wall" loading="lazy" decoding="async"></span><p class="k num mute">180°</p></div>
+        <div><span class="fr"><img src="media/about/kenji-back.jpg" width="960" height="720" alt="Kenji walking along a white wall beside his shadow" loading="lazy" decoding="async"></span><p class="k num mute">270°</p></div>
       </figure>
       <div class="bio">
         <p class="m">A short introduction: who you are, what you visualise and who you work with.</p>
