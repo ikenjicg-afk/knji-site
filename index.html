@@ -191,6 +191,7 @@ html:not(.has-ptr) .row:hover .fr,.row:focus-visible .fr{border-color:rgba(232,2
 .xrow .role{grid-column:3/7}
 .xrow .co{grid-column:7/10}
 .xrow .loc{grid-column:10/13;color:var(--mute)}
+.xrow .co s{text-decoration-thickness:1px}
 
 /* 04: talks */
 .talks{row-gap:40px;align-items:start}
@@ -202,7 +203,14 @@ html:not(.has-ptr) .row:hover .fr,.row:focus-visible .fr{border-color:rgba(232,2
 
 /* 05: about + contact */
 .about{row-gap:40px;align-items:start}
-.turn{grid-column:1/7;grid-row:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px var(--gap)}
+.turn{grid-column:1/7;grid-row:span 2;position:relative;min-width:0}
+.turn-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline-offset:4px}
+.turn-track::-webkit-scrollbar{display:none}
+.turn-slide{margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.turn-bar{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:18px}
+.turn-nav{display:flex;gap:6px}
+.turn-nav button{font:inherit;letter-spacing:0;color:inherit;background:none;border:0;padding:2px 6px;cursor:pointer}
+html:not(.js) .turn-nav{display:none}
 .turn .fr{--r:4/3}
 html:not(.has-ptr) .turn .fr:hover img{filter:none}
 html:not(.has-ptr) .turn .fr:hover::before{opacity:0}
@@ -418,10 +426,10 @@ html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
       <p class="pv">full-time, newest first</p>
     </div>
     <ol class="reg">
-      <li class="xrow"><span class="yr k num"><span>2024</span> <span>— <span class="bx">now</span></span></span> <h3 class="role m">Lead 3D artist</h3> <span class="co k">Apex Development</span> <span class="loc k">Tashkent, Uzbekistan</span></li>
-      <li class="xrow"><span class="yr k num"><span>2022</span> <span>— 2024</span></span> <h3 class="role m">3D generalist</h3> <span class="co k">Binyan Studios</span> <span class="loc k">Melbourne, Australia</span></li>
-      <li class="xrow"><span class="yr k num"><span>2021</span> <span>— 2022</span></span> <h3 class="role m">3D generalist</h3> <span class="co k">Marygold Studio</span> <span class="loc k">Lviv, Ukraine</span></li>
-      <li class="xrow"><span class="yr k num"><span>2019</span> <span>— 2021</span></span> <h3 class="role m">3D generalist</h3> <span class="co k">ace.uz</span> <span class="loc k">Tashkent, Uzbekistan</span></li>
+      <li class="xrow"><span class="yr k num"><span>2024</span> <span>— <span class="bx">now</span></span></span> <h3 class="role m">Lead 3D artist</h3> <span class="co k"><a href="https://apexdev.uz/" target="_blank" rel="noopener">Apex Development <span aria-hidden="true">↗︎</span></a></span> <span class="loc k">Tashkent, Uzbekistan</span></li>
+      <li class="xrow"><span class="yr k num"><span>2022</span> <span>— 2024</span></span> <h3 class="role m">Animation artist</h3> <span class="co k"><a href="https://www.binyanstudios.com/" target="_blank" rel="noopener">Binyan Studios <span aria-hidden="true">↗︎</span></a></span> <span class="loc k">Melbourne, Australia</span></li>
+      <li class="xrow"><span class="yr k num"><span>2021</span> <span>— 2022</span></span> <h3 class="role m">3D generalist</h3> <span class="co k"><a href="https://marygold-studio.com/" target="_blank" rel="noopener">Marygold Studio <span aria-hidden="true">↗︎</span></a></span> <span class="loc k">Lviv, Ukraine</span></li>
+      <li class="xrow"><span class="yr k num"><span>2019</span> <span>— 2021</span></span> <h3 class="role m">3D generalist</h3> <span class="co k"><s>ace.uz</s> <span class="mute">closed</span></span> <span class="loc k">Tashkent, Uzbekistan</span></li>
     </ol>
   </section>
 
@@ -454,12 +462,15 @@ html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
       <p class="pv">pronounced “kenji”</p>
     </div>
     <div class="about grid">
-      <figure class="turn" aria-label="Portrait, four views">
-        <div><span class="fr"><img src="media/about/kenji-front.jpg" width="960" height="720" alt="Kenji seen from above, standing on a concrete floor" loading="lazy" decoding="async"></span><p class="k num mute">000°</p></div>
-        <div><span class="fr"><img src="media/about/kenji-34.jpg" width="957" height="718" alt="Kenji in a cap and hoodie by a window, in side light" loading="lazy" decoding="async"></span><p class="k num mute">090°</p></div>
-        <div><span class="fr"><img src="media/about/kenji-side.jpg" width="957" height="718" alt="Kenji sitting on concrete steps against a peeling wall" loading="lazy" decoding="async"></span><p class="k num mute">180°</p></div>
-        <div><span class="fr"><img src="media/about/kenji-back.jpg" width="960" height="720" alt="Kenji walking along a white wall beside his shadow" loading="lazy" decoding="async"></span><p class="k num mute">270°</p></div>
-      </figure>
+      <div class="turn" role="region" aria-roledescription="carousel" aria-label="Portrait, four views">
+        <div class="turn-track" tabindex="0" data-cursor="Next">
+          <figure class="turn-slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><span class="fr"><img src="media/about/kenji-front.jpg" width="960" height="720" alt="Kenji seen from above, standing on a concrete floor" loading="lazy" decoding="async"></span><figcaption class="k num mute">000°</figcaption></figure>
+          <figure class="turn-slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><span class="fr"><img src="media/about/kenji-34.jpg" width="957" height="718" alt="Kenji in a cap and hoodie by a window, in side light" loading="lazy" decoding="async"></span><figcaption class="k num mute">090°</figcaption></figure>
+          <figure class="turn-slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><span class="fr"><img src="media/about/kenji-side.jpg" width="957" height="718" alt="Kenji sitting on concrete steps against a peeling wall" loading="lazy" decoding="async"></span><figcaption class="k num mute">180°</figcaption></figure>
+          <figure class="turn-slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><span class="fr"><img src="media/about/kenji-back.jpg" width="960" height="720" alt="Kenji walking along a white wall beside his shadow" loading="lazy" decoding="async"></span><figcaption class="k num mute">270°</figcaption></figure>
+        </div>
+        <div class="turn-bar k num"><span class="mute" data-turn-count>01 / 04</span><span class="turn-nav"><button type="button" data-turn="-1" data-cursor="Prev" aria-label="Previous view">←︎</button><button type="button" data-turn="1" data-cursor="Next" aria-label="Next view">→︎</button></span></div>
+      </div>
       <div class="bio">
         <p class="m">A short introduction: who you are, what you visualise and who you work with.</p>
         <p class="m">A second paragraph about how you work: light, material, the studios you have worked for.</p>
@@ -617,6 +628,24 @@ html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
   function fromHash() { var id = location.hash.slice(1); if (/^work-\d+$/.test(id)) openWork(id); else if (sheet.open) sheet.close(); }
   window.addEventListener('popstate', fromHash);
   fromHash();
+
+  /* about: one portrait at a time — swipe, scroll, the arrows, or click the photo */
+  var track = document.querySelector('.turn-track');
+  if (track) {
+    var slides = track.children, n = slides.length, count = document.querySelector('[data-turn-count]'), tick = 0;
+    var at = function () { return Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); };
+    var two = function (v) { return (v < 10 ? '0' : '') + v; };
+    var go = function (i) { i = (i % n + n) % n; track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); };
+    var mark = function () {
+      var i = at();
+      if (count) count.textContent = two(i + 1) + ' / ' + two(n);
+      for (var k = 0; k < n; k++) slides[k].setAttribute('aria-hidden', k === i ? 'false' : 'true');
+    };
+    all('[data-turn]').forEach(function (b) { b.addEventListener('click', function () { go(at() + Number(b.getAttribute('data-turn'))); }); });
+    track.addEventListener('click', function () { go(at() + 1); });
+    track.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(function () { tick = 0; mark(); }); }, { passive: true });
+    mark();
+  }
 
   /* pointer: a square of amberlith that unrolls into a label over anything
      clickable. With a mouse, this is the only thing that answers a hover. */
