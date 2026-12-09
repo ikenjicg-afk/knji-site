@@ -40,8 +40,7 @@
    With a mouse, hovering changes nothing on the page: only the pointer
    answers (see "pointer" below); the hover states stay for no-JS.
    One exception, and only on the pointer: amberlith orange — the masking
-   film a repro camera cannot see. The pointer is a square of it; behind it
-   a strip of film lifts the photocopy off any photo it crosses.
+   film a repro camera cannot see. The pointer is a square of it.
 --------------------------------------------------------------------------- */
 @font-face{font-family:"Fragment Mono";src:url(fonts/fragment-mono-400.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
 :root{
@@ -319,10 +318,9 @@ html.js [data-rise]:not(.is-ready){opacity:0}
 }
 /* pointer: a square of amberlith -------------------------------------------
    Mouse only (set up in the script). Over anything you can click it unrolls
-   into a label; the strip it leaves is drawn on .ptr-trail. */
+   into a label. No trail. */
 html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
 .ptr-layer{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden}
-.ptr-trail{position:absolute;left:0;top:0;width:100%;height:100%}
 .ptr{position:absolute;left:0;top:0;opacity:0;transition:opacity .2s;will-change:transform}
 .ptr.is-in{opacity:1}
 .ptr-tag{position:absolute;left:-5px;top:-5px;display:block;width:10px;height:10px;overflow:hidden;padding:0;background:var(--amber);color:var(--ink);
@@ -611,17 +609,15 @@ html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
   fromHash();
 
   /* pointer: a square of amberlith that unrolls into a label over anything
-     clickable, and leaves a strip of film that lifts the photocopy off photos */
+     clickable. With a mouse, this is the only thing that answers a hover. */
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     var layer = document.createElement('div');
     layer.className = 'ptr-layer'; layer.setAttribute('aria-hidden', 'true');
-    layer.innerHTML = '<canvas class="ptr-trail"></canvas><div class="ptr"><span class="ptr-tag"><span></span></span></div>';
+    layer.innerHTML = '<div class="ptr"><span class="ptr-tag"><span></span></span></div>';
     document.body.appendChild(layer);
     root.classList.add('has-ptr');
-    var cv = layer.firstChild, ptr = layer.lastChild, tag = ptr.firstChild, tagTxt = tag.firstChild;
+    var ptr = layer.firstChild, tag = ptr.firstChild, tagTxt = tag.firstChild;
     var px = -100, py = -100, hot = null;
-    var LIFE = 5000, HOLD = 1500, FADE = 1500, BAND = 18, pts = [], lastT = 0, running = false, dpr = 1, W = 0, H = 0;
-    var AMBER = getComputedStyle(root).getPropertyValue('--amber').trim() || '#ff5a1f';
 
     function labelFor(a) {
       if (a.dataset.cursor) return a.dataset.cursor;
@@ -651,64 +647,16 @@ html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
       }
     }
 
-    function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    }
-    /* the strip as a fill: a run of discs along the path (lets it be a clip too) */
-    function band(g, sx, sy) {
-      g.beginPath();
-      for (var i = 0; i < pts.length; i++) {
-        var b = pts[i], a = pts[i - 1], bx = b.x - sx, by = b.y - sy;
-        if (a && b.t - a.t < 80) {
-          var ax = a.x - sx, ay = a.y - sy, n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 3));
-          for (var k = 1; k <= n; k++) { var x = ax + (bx - ax) * k / n, y = ay + (by - ay) * k / n; g.moveTo(x + BAND / 2, y); g.arc(x, y, BAND / 2, 0, 6.2832); }
-        } else { g.moveTo(bx + BAND / 2, by); g.arc(bx, by, BAND / 2, 0, 6.2832); }
-      }
-    }
-    function frame() {
-      var now = performance.now(), g = cv.getContext('2d');
-      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.globalAlpha = 1;
-      while (pts.length && now - pts[0].t > LIFE) pts.shift();
-      var A = Math.max(0, Math.min(1, 1 - (now - lastT - HOLD) / FADE));
-      if (!pts.length || A <= 0) { pts = []; running = false; return; }
-      var sx = window.scrollX, sy = window.scrollY;
-      /* photos under the strip, clean: only the ones in the sheet on top, if one is open */
-      var scope = layer.closest('dialog') || document, clipTop = 0, bar = scope.querySelector && scope.querySelector('.sheet-bar');
-      if (bar) clipTop = bar.getBoundingClientRect().bottom;
-      g.save(); band(g, sx, sy); g.clip();
-      if (clipTop) { g.beginPath(); g.rect(0, clipTop, W, H - clipTop); g.clip(); }
-      g.globalAlpha = A;
-      all('.fr img', scope).forEach(function (img) {
-        if (!img.complete || !img.naturalWidth) return;
-        var r = img.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > H || r.right < 0 || r.left > W || !r.width) return;
-        var s = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight), sw = r.width / s, sh = r.height / s;
-        g.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, r.left, r.top, r.width, r.height);
-      });
-      g.restore();
-      /* and the film itself */
-      g.globalAlpha = A * 0.3; g.fillStyle = AMBER;
-      band(g, sx, sy); g.fill();
-      requestAnimationFrame(frame);
-    }
-
     window.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       px = e.clientX; py = e.clientY;
       ptr.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
       ptr.classList.add('is-in');
       aim(e.target);
-      if (reduce) return;
-      var now = performance.now();
-      pts.push({ x: px + window.scrollX, y: py + window.scrollY, t: now }); lastT = now;
-      if (!running) { running = true; requestAnimationFrame(frame); }
     }, { passive: true });
     window.addEventListener('scroll', function () { if (px > -100) aim(document.elementFromPoint(px, py)); }, { passive: true });
     document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) ptr.classList.remove('is-in'); });
     window.addEventListener('blur', function () { ptr.classList.remove('is-in'); });
-    window.addEventListener('resize', size);
-    size();
 
     /* a dialog sits in the top layer, above everything: carry the pointer into it */
     all('dialog').forEach(function (d) {
