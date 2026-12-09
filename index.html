@@ -147,7 +147,6 @@ html:not(.has-ptr) a:hover .fr:has(img)::before,a:focus-visible .fr:has(img)::be
 .wm .l:last-of-type{margin-right:0}
 .ins{position:relative;display:inline-block;width:0;height:0;vertical-align:baseline}
 .ins-e{position:absolute;left:-.3em;bottom:2.78em;font-size:.2em;font-style:italic;font-weight:500;line-height:1;letter-spacing:0;transform-origin:20% 100%}
-.ins-c{position:absolute;left:-.04em;top:.035em;width:.05em;height:.04em;overflow:visible;transform-origin:50% 0}
 
 /* sheets 01–04 ----------------------------------------------------------- */
 .sec{position:relative;margin-top:clamp(72px,9vw,150px)}
@@ -264,8 +263,7 @@ html:not(.has-ptr) .mail:hover{background:var(--ink);color:var(--paper)}
 html.js .wm .l{transform:translateY(125%);transition:transform 1s var(--ease-expo);transition-delay:calc(var(--i) * 70ms + 80ms)}
 html.js .hero.is-in .wm .l{transform:none}
 html.js .ins-e{opacity:0;transform:translateY(-.5em) rotate(-14deg);transition:opacity .25s var(--ease-out) 1.05s,transform .6s var(--ease-expo) 1.05s}
-html.js .ins-c{opacity:0;transform:scaleY(.4);transition:opacity .2s var(--ease-out) .95s,transform .3s var(--ease-out) .95s}
-html.js .hero.is-in .ins-e,html.js .hero.is-in .ins-c{opacity:1;transform:none}
+html.js .hero.is-in .ins-e{opacity:1;transform:none}
 html.js .hero .late{opacity:0;transition:opacity .7s var(--ease-out) .6s}
 html.js .hero.is-in .late{opacity:1}
 html.js [data-rise]:not(.is-ready){opacity:0}
@@ -333,7 +331,7 @@ html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms !important;transition-delay:0s !important;animation-duration:.01ms !important;animation-delay:0s !important}
-  html.js .wm .l,html.js .ins-e,html.js .ins-c,.w > span{transform:none;opacity:1}
+  html.js .wm .l,html.js .ins-e,.w > span{transform:none;opacity:1}
   html.js .hero .late,html.js [data-rise]:not(.is-ready){opacity:1}
 }
 </style>
@@ -361,7 +359,7 @@ html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
 
     <div class="hero-main grid wrap">
       <h1 class="wm" id="hero-title" aria-label="Kenji, 3D visualisation artist" data-fit>
-        <span class="wm-in" aria-hidden="true"><span class="l" style="--i:0">k</span><span class="ins"><i class="ins-e">e</i><svg class="ins-c" viewBox="0 0 10 8" aria-hidden="true"><path d="M1 7.4 5 1l4 6.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span><span class="l" style="--i:1">n</span><span class="l" style="--i:2">j</span><span class="l" style="--i:3">i</span></span>
+        <span class="wm-in" aria-hidden="true"><span class="l" style="--i:0">k</span><span class="ins"><i class="ins-e">e</i></span><span class="l" style="--i:1">n</span><span class="l" style="--i:2">j</span><span class="l" style="--i:3">i</span></span>
       </h1>
     </div>
   </section>
