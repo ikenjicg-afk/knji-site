@@ -72,3 +72,17 @@
 - [x] Мета-теги Open Graph и Twitter Card + картинка для превью ссылок (`media/og-cover.png`, 1200×630, в стиле proof sheet — знак knji и строка «images of buildings that don't exist yet»).
 - [ ] `site.webmanifest`, обновить `sitemap.xml`.
 - [x] Почта на сайте заменена на рабочую `ikenji.cg@gmail.com` (09.12.2026).
+
+## 8. Безопасность (проверка 09.12.2026)
+Сделано в коде:
+- [x] В каждой странице (`index.html`, `links/index.html`, `404.html`) — `Content-Security-Policy` в `<meta>`: скрипты, стили, шрифты, картинки и запросы только с самого knji.art (+ `data:` для зерна), без плагинов, без отправки форм. GitHub Pages не умеет слать заголовки, поэтому политика в `<meta>`.
+  **Если появятся видео с YouTube/Vimeo или картинки с другого сайта — добавить их адрес в `frame-src`/`img-src`, иначе браузер их заблокирует.**
+- [x] Секретов в репозитории и его истории нет; внешних скриптов нет; ссылки в новую вкладку с `rel="noopener"`; GitHub Actions — только чтение.
+- [x] Домен подтверждён в GitHub (чужой не повесит сайт на knji.art), HTTPS принудительный, перевод домена заблокирован у регистратора.
+
+Нужно сделать владельцу (настройки аккаунтов):
+- [ ] **Двухфакторная защита в Google** (`ikenji.cg@gmail.com`): через этот аккаунт входят и в GitHub, и в Cloudflare, а адрес теперь виден на сайте.
+- [ ] **2FA в GitHub** (Settings → Password and authentication) — сейчас выключена.
+- [ ] **2FA в Cloudflare** (Profile → Authentication) — сейчас выключена.
+- [ ] Автопродление домена у регистратора (оплачен до 08.12.2027).
+- [ ] По желанию, в Cloudflare DNS: SPF `v=spf1 -all`, DMARC `_dmarc` `v=DMARC1; p=reject`, CAA `0 issue "letsencrypt.org"`, DNSSEC.
