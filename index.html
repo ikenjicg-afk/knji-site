@@ -213,7 +213,7 @@ html:not(.has-ptr) .turn .fr:hover::before{opacity:0}
 .tbl dt{padding-block:10px;border-right:1px solid var(--ink);color:var(--mute)}
 .tbl dd{padding-block:10px}
 .about-contact{grid-column:1/13;border-top:1px solid var(--rule-soft);padding-top:clamp(28px,4.4vw,72px)}
-.mail{display:inline-block;margin:.06em 0 0 -.06em;padding:.02em .06em .1em;font-size:min(11.4vw,var(--t-d));transition:background-color .12s var(--ease-out),color .12s var(--ease-out)}
+.mail{display:inline-block;margin:.06em 0 0 -.06em;padding:.02em .06em .1em;font-size:min(9.4vw,var(--t-d));max-width:100%;overflow-wrap:anywhere;transition:background-color .12s var(--ease-out),color .12s var(--ease-out)}
 html:not(.has-ptr) .mail:hover{background:var(--ink);color:var(--paper)}
 .ways{margin-top:clamp(24px,3vw,48px);border-top:1px solid var(--ink);padding-top:12px;row-gap:20px;align-items:start}
 .ways .a{grid-column:1/6;max-width:44ch}
@@ -221,6 +221,12 @@ html:not(.has-ptr) .mail:hover{background:var(--ink);color:var(--paper)}
 .ways .e{grid-column:10/13;justify-self:end;text-align:right}
 
 /* colophon */
+/* elsewhere: the channels, ruled like the register --------------------- */
+.chan{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center}
+.chan .no{grid-column:1/3;align-self:stretch;display:flex;align-items:center;padding-block:16px;border-right:1px solid var(--ink)}
+.chan .t{grid-column:3/7}
+.chan .h{grid-column:7/12}
+.chan .ar{grid-column:12/13;justify-self:end}
 .colophon{margin-top:clamp(72px,9vw,150px);padding-bottom:max(18px,env(safe-area-inset-bottom));border-top:1px solid var(--rule-soft);white-space:normal}
 .colophon .e{display:flex;align-items:center;gap:18px}
 
@@ -306,6 +312,11 @@ html.js [data-rise]:not(.is-ready){opacity:0}
   .turn{grid-row:auto}
   .ways .a,.ways .c{grid-column:1/5}
   .ways .e{grid-column:1/5;justify-self:start;text-align:left}
+  .chan{grid-template-columns:44px minmax(0,1fr) auto;column-gap:14px}
+  .chan .no{grid-column:1;grid-row:1/3}
+  .chan .t{grid-column:2;grid-row:1;padding-top:12px}
+  .chan .h{grid-column:2;grid-row:2;padding:2px 0 12px}
+  .chan .ar{grid-column:3;grid-row:1/3}
   .colophon .a{grid-column:1/5}
   .colophon .e{display:flex;grid-column:1/5;justify-self:stretch;justify-content:space-between;padding-top:14px}
   .sheet{width:100%;height:calc(100% - 12px);margin-top:12px}
@@ -460,14 +471,23 @@ html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
       <div class="about-contact" id="contact" aria-labelledby="contact-heading">
         <h3 class="sr-only" id="contact-heading">Contact</h3>
         <p class="pv">write to</p>
-        <a class="d mail" href="mailto:hello@knji.art" data-rise>hello@knji.art</a>
+        <a class="d mail" href="mailto:ikenji.cg@gmail.com" data-rise>ikenji.cg@gmail.com</a>
         <div class="ways grid">
           <p class="a note">Tell me about the project, the deadline and what the images are for.</p>
-          <p class="c k"><a class="inv" href="https://www.instagram.com/knji.knji/" rel="noopener">Instagram ↗</a></p>
           <p class="e k mute">Remote, worldwide</p>
         </div>
       </div>
     </div>
+  </section>
+  <!-- ELSEWHERE · the channels -->
+  <section class="sec wrap" id="elsewhere" aria-labelledby="elsewhere-title">
+    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span>Elsewhere</span></span><span class="b mute">Channels</span><span class="c mute num">03 entries</span><span class="e mute">Opens in a new tab</span></div>
+    <h2 class="sr-only" id="elsewhere-title">Elsewhere</h2>
+    <ol class="reg">
+      <li><a class="chan" href="https://t.me/KNJIPODCAST" target="_blank" rel="noopener" data-cursor="Join ↗"><span class="no k num">01</span> <span class="t m">telegram</span> <span class="h k">@knjipodcast</span> <span class="ar m" aria-hidden="true">↗</span></a></li>
+      <li><a class="chan" href="https://www.youtube.com/@KNJIPODCAST/videos" target="_blank" rel="noopener" data-cursor="Watch ↗"><span class="no k num">02</span> <span class="t m">youtube</span> <span class="h k">@knjipodcast</span> <span class="ar m" aria-hidden="true">↗</span></a></li>
+      <li><a class="chan" href="https://www.instagram.com/knji.knji/" target="_blank" rel="noopener" data-cursor="Follow ↗"><span class="no k num">03</span> <span class="t m">instagram</span> <span class="h k">@knji.knji</span> <span class="ar m" aria-hidden="true">↗</span></a></li>
+    </ol>
   </section>
 </main>
 
@@ -490,7 +510,7 @@ html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
       <li style="--i:4"><a class="d" href="#about" data-menu-link><span class="k num">05</span>About</a></li>
     </ol>
     <div class="menu-foot k">
-      <a href="mailto:hello@knji.art">hello@knji.art</a>
+      <a href="mailto:ikenji.cg@gmail.com">ikenji.cg@gmail.com</a>
       <a href="https://www.instagram.com/knji.knji/" rel="noopener">Instagram ↗</a>    </div>
   </div>
 </dialog>

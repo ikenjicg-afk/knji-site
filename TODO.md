@@ -58,7 +58,7 @@
 - [ ] **About, текст:** 2 коротких абзаца о себе (сейчас заглушки). Опыт (7 лет, с 2019) вписан по LinkedIn. Вместо программ — строка «Focus»: Stills, Films, Podcasts, Commercials (основные направления).
 - [ ] **Тексты-черновики, проверить:** подписи в служебных строках.
 - [ ] **Услуги:** проверить 4 пункта (Exterior, Interior, Animation, Art direction) и тексты к ним.
-- [ ] **Контакты:** какая почта на сайте. Если `hello@knji.art` — включить бесплатную переадресацию Cloudflare Email Routing на личную почту. Нужны ли Telegram, Behance, ArtStation.
+- [x] **Контакты:** на сайте пока `ikenji.cg@gmail.com` (09.12.2026), везде: большая почта в About и меню на телефоне. Каналы внизу: Telegram и YouTube `@KNJIPODCAST`, Instagram `@knji.knji`. Позже можно завести `hello@knji.art` через Cloudflare Email Routing.
 - [x] **Talks, фото:** кадр записи подкаста (из коллажа 09.12.2026, верхний левый) обрезан в 16:9 — `media/talks-podcast.jpg`.
 - [ ] **Talks (подкаст):** на листе одно фото и ссылка на канал. Если нужны обложки/названия выпусков — список эпизодов с картинкой и ссылкой на каждый, пришли.
 - [ ] **Шрифт:** купить веб-лицензию Helvetica (или Helvetica Now / Neue Haas Grotesk), положить файлы в `fonts/` и подключить `@font-face` (см. `fonts/README.txt`). До этого на Windows и Android вместо Helvetica показывается Arial.
@@ -71,4 +71,4 @@
 - [x] Иконка сайта в стиле проекта — строчная «k».
 - [x] Мета-теги Open Graph и Twitter Card + картинка для превью ссылок (`media/og-cover.png`, 1200×630, в стиле proof sheet — знак knji и строка «images of buildings that don't exist yet»).
 - [ ] `site.webmanifest`, обновить `sitemap.xml`.
-- [ ] Почта `hello@knji.art` указана на сайте, но ещё не принимает письма: включить Cloudflare Email Routing (переадресация на личную почту) или заменить адрес.
+- [x] Почта на сайте заменена на рабочую `ikenji.cg@gmail.com` (09.12.2026).

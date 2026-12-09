@@ -37,7 +37,7 @@
 переносим из tas3d-site скрипт `tools/build_lang.py` и добавляем страницы в `PAGES` в `tools/site_check.py`.
 
 ## Разделы
-Works, Services, Experience, Talks, About (контакты — почта и Instagram — внутри About, в самом низу листа).
+Works, Services, Experience, Talks, About (почта — внутри About, в самом низу листа), под ними блок Elsewhere со ссылками на каналы.
 
 ## Превью ссылки (Open Graph)
 `index.html` содержит og:/twitter: мета-теги и картинку `media/og-cover.png` (1200×630) —
@@ -45,5 +45,7 @@ Works, Services, Experience, Talks, About (контакты — почта и In
 Картинка сгенерирована в том же стиле, что и сайт (знак knji, бумага, зерно).
 
 ## Ссылки
+- Почта: ikenji.cg@gmail.com
+- Telegram: https://t.me/KNJIPODCAST
 - Instagram: https://www.instagram.com/knji.knji/
 - Подкаст (Talks), YouTube: https://www.youtube.com/@KNJIPODCAST/videos

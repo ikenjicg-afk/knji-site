@@ -26,7 +26,7 @@ import urllib.request
 HOST = 'knji.art'
 GITHUB_PAGES_IPS = {'185.199.108.153', '185.199.109.153', '185.199.110.153', '185.199.111.153'}
 # address on the site -> file in the repository; add '/en/': 'en/index.html' etc. if other languages appear
-PAGES = {'/': 'index.html'}
+PAGES = {'/': 'index.html', '/links/': 'links/index.html'}
 MIN_CERT_DAYS = 14
 UA = 'knji-site-check (+https://github.com/ikenjicg-afk/knji-site)'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kenji — links</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Kenji, 3D visualisation artist in Tashkent: portfolio, Telegram, YouTube and email.">
+<link rel="canonical" href="https://knji.art/links/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="knji.art">
+<meta property="og:url" content="https://knji.art/links/">
+<meta property="og:title" content="Kenji — links">
+<meta property="og:description" content="Portfolio, Telegram, YouTube and email.">
+<meta property="og:image" content="https://knji.art/media/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://knji.art/media/og-cover.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#e8e6e0">
+<style>
+/* knji.art/links — the one page behind the Instagram bio.
+   Same proof sheet as the site: paper, grain, slug line, ruled register,
+   three voices; the portfolio row is the one black box. */
+@font-face{font-family:"Fragment Mono";src:url(/fonts/fragment-mono-400.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+:root{
+  --paper:#e8e6e0;--ink:#0f0f0f;--amber:#ff5a1f;--mute:#63615b;--rule-soft:rgba(15,15,15,.2);
+  --pad:20px;--col:560px;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Fragment Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --t-m:1.75rem;--t-k:.75rem;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.4;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+p,h1,ol{margin:0;padding:0}
+ol{list-style:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+::selection{background:var(--ink);color:var(--paper)}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;mix-blend-mode:multiply;opacity:.2;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.52'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* voices */
+.m{font-weight:700;font-size:var(--t-m);line-height:1.06;letter-spacing:-.035em;text-transform:lowercase}
+.k{font-family:var(--mono);font-size:var(--t-k);line-height:1.5;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+.pv{font-style:italic;font-weight:500;font-size:1.0625rem;line-height:1.2;letter-spacing:-.02em;text-transform:lowercase}
+.mute{color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+.cross{position:relative;display:inline-block;width:15px;height:15px;flex:none}
+.cross::before,.cross::after{content:"";position:absolute;background:currentColor}
+.cross::before{left:0;right:0;top:calc(50% - 1px);height:2px}
+.cross::after{top:0;bottom:0;left:calc(50% - 1px);width:2px}
+
+/* one column, phone first; centred on a wide screen */
+.page{width:min(100%,var(--col));margin:0 auto;min-height:100svh;display:flex;flex-direction:column;
+  padding:max(14px,env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left))}
+.slug{display:flex;align-items:center;justify-content:space-between;padding-block:10px 0;white-space:nowrap}
+.slug .a{display:flex;align-items:center;gap:14px}
+
+/* the wordmark, as on the cover: knji with the inserted e */
+.wm{margin:clamp(48px,14vh,120px) 0 0 -.035em;font-weight:700;line-height:.8;white-space:nowrap;text-transform:lowercase;
+  font-size:calc((min(100vw,var(--col)) - 2 * var(--pad)) / 1.72);padding-bottom:.2em}
+.wm .l{display:inline-block;margin-right:-.03em}
+.wm .l:last-of-type{margin-right:0}
+.ins{position:relative;display:inline-block;width:0;height:0;vertical-align:baseline}
+.ins-e{position:absolute;left:-.3em;bottom:2.78em;font-size:.2em;font-style:italic;font-weight:500;line-height:1;letter-spacing:0}
+.say{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:6px}
+
+/* the register of links */
+.reg{margin-top:clamp(28px,6vh,48px);border-top:1px solid var(--ink)}
+.reg li{border-bottom:1px solid var(--ink)}
+.lnk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:14px;align-items:center;min-height:72px}
+.lnk .no{grid-column:1;grid-row:1/3;align-self:stretch;display:flex;align-items:center;border-right:1px solid currentColor}
+.lnk .t{grid-column:2;grid-row:1;align-self:end;padding-top:12px}
+.lnk .h{grid-column:2;grid-row:2;align-self:start;padding:3px 0 12px;overflow-wrap:anywhere}
+.lnk .ar{grid-column:3;grid-row:1/3}
+.lnk.main{background:var(--ink);color:var(--paper)}
+.lnk.main .no{padding-left:10px}
+.lnk.main .ar{padding-right:10px}
+.lnk.main .h{color:rgba(232,230,224,.65)}
+.foot{margin-top:auto;padding-top:40px;display:flex;justify-content:space-between;gap:16px}
+
+/* pointer: a square of amberlith, mouse only (same as the site) */
+html.has-ptr,html.has-ptr *{cursor:none !important}
+.ptr-layer{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden}
+.ptr{position:absolute;left:0;top:0;opacity:0;transition:opacity .2s;will-change:transform}
+.ptr.is-in{opacity:1}
+.ptr-tag{position:absolute;left:-5px;top:-5px;display:block;width:10px;height:10px;overflow:hidden;padding:0;background:var(--amber);color:var(--ink);
+  font:var(--t-k)/18px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
+  transition:width .2s var(--ease-out),height .2s var(--ease-out),padding .2s var(--ease-out)}
+.ptr.is-on .ptr-tag{height:18px;padding:0 6px}
+.ptr-tag > span{opacity:0;transition:opacity .08s}
+.ptr.is-on .ptr-tag > span{opacity:1;transition-delay:.06s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important;transition-delay:0s !important}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<main class="page">
+  <header class="slug k">
+    <span class="a"><i class="cross" aria-hidden="true"></i><span>knji.art</span></span>
+    <span class="mute">Links</span>
+  </header>
+
+  <h1 class="wm" aria-label="Kenji">
+    <span aria-hidden="true"><span class="l">k</span><span class="ins"><i class="ins-e">e</i></span><span class="l">n</span><span class="l">j</span><span class="l">i</span></span>
+  </h1>
+  <div class="say">
+    <p class="pv">pronounced “kenji”</p>
+    <p class="k mute">Tashkent, worldwide</p>
+  </div>
+  <p class="k" style="margin-top:14px">Stills · Films · Podcasts · Commercials</p>
+
+  <ol class="reg">
+    <li><a class="lnk main" href="/" data-cursor="Open"><span class="no k num">01</span> <span class="t m">portfolio</span> <span class="h k">knji.art</span> <span class="ar m" aria-hidden="true">→</span></a></li>
+    <li><a class="lnk" href="https://t.me/KNJIPODCAST" target="_blank" rel="noopener" data-cursor="Join ↗"><span class="no k num">02</span> <span class="t m">telegram</span> <span class="h k mute">@knjipodcast</span> <span class="ar m" aria-hidden="true">↗</span></a></li>
+    <li><a class="lnk" href="https://www.youtube.com/@KNJIPODCAST/videos" target="_blank" rel="noopener" data-cursor="Watch ↗"><span class="no k num">03</span> <span class="t m">youtube</span> <span class="h k mute">@knjipodcast</span> <span class="ar m" aria-hidden="true">↗</span></a></li>
+    <li><a class="lnk" href="mailto:ikenji.cg@gmail.com" data-cursor="Write"><span class="no k num">04</span> <span class="t m">email</span> <span class="h k mute">ikenji.cg@gmail.com</span> <span class="ar m" aria-hidden="true">→</span></a></li>
+  </ol>
+
+  <footer class="foot k mute">
+    <span>© 2026 Kenji</span>
+    <span>3D visualisation</span>
+  </footer>
+</main>
+<script>
+(function () {
+  /* pointer: a square of amberlith that unrolls into a label (mouse only) */
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var root = document.documentElement;
+  var layer = document.createElement('div');
+  layer.className = 'ptr-layer'; layer.setAttribute('aria-hidden', 'true');
+  layer.innerHTML = '<div class="ptr"><span class="ptr-tag"><span></span></span></div>';
+  document.body.appendChild(layer);
+  root.classList.add('has-ptr');
+  var ptr = layer.firstChild, tag = ptr.firstChild, tagTxt = tag.firstChild, hot = null;
+  function aim(el) {
+    var a = el && el.closest ? el.closest('a[href]') : null;
+    if (a === hot) return;
+    hot = a;
+    if (a) {
+      tagTxt.textContent = a.dataset.cursor || 'Open';
+      tag.style.width = (tagTxt.offsetWidth + 12) + 'px';
+      ptr.classList.add('is-on');
+    } else {
+      ptr.classList.remove('is-on');
+      tag.style.width = '10px';
+      setTimeout(function () { if (!hot) tagTxt.textContent = ''; }, 250);
+    }
+  }
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    ptr.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
+    ptr.classList.add('is-in');
+    aim(e.target);
+  }, { passive: true });
+  document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) ptr.classList.remove('is-in'); });
+  window.addEventListener('blur', function () { ptr.classList.remove('is-in'); });
+})();
+</script>
+</body>
+</html>
