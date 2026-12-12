@@ -37,7 +37,7 @@
 переносим из tas3d-site скрипт `tools/build_lang.py` и добавляем страницы в `PAGES` в `tools/site_check.py`.
 
 ## Разделы
-Works, Services, Experience, Talks, About (почта — внутри About, в самом низу листа), под ними блок Elsewhere со ссылками на каналы.
+Works, Experience, Talks, About (почта — внутри About, в самом низу листа), под ними блок Elsewhere со ссылками на каналы.
 
 ## Превью ссылки (Open Graph)
 `index.html` содержит og:/twitter: мета-теги и картинку `media/og-cover.png` (1200×630) —

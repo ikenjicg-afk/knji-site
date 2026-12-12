@@ -179,13 +179,7 @@ html:not(.has-ptr) .row:hover .fr,.row:focus-visible .fr{border-color:rgba(232,2
 .reg-foot .a{grid-column:1/7}
 .reg-foot .e{grid-column:10/13;justify-self:end}
 
-/* 02: services */
-.svcs{row-gap:40px}
-.svc{grid-column:span 3;display:grid;gap:14px;align-content:start;border-top:1px solid var(--ink);padding-top:12px}
-.svc .m{max-width:9ch;min-height:2.12em}
-.svc .note{max-width:30ch}
-
-/* 03: experience — ruled like the register, but rows are not links */
+/* 02: experience — ruled like the register, but rows are not links */
 .xrow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center}
 .xrow .yr{grid-column:1/3;align-self:stretch;display:flex;align-items:center;gap:.6em;padding-block:16px;border-right:1px solid var(--ink)}
 .xrow .role{grid-column:3/7}
@@ -193,7 +187,7 @@ html:not(.has-ptr) .row:hover .fr,.row:focus-visible .fr{border-color:rgba(232,2
 .xrow .loc{grid-column:10/13;color:var(--mute)}
 .xrow .co s{text-decoration-thickness:1px}
 
-/* 04: talks */
+/* 03: talks */
 .talks{row-gap:40px;align-items:start}
 .talks-frame{grid-column:1/7;display:block}
 .talks-frame .fr{--r:16/9}
@@ -201,7 +195,7 @@ html:not(.has-ptr) .row:hover .fr,.row:focus-visible .fr{border-color:rgba(232,2
 .talks-body .m{max-width:24ch}
 .talks-body .note{max-width:34ch}
 
-/* 05: about + contact */
+/* 04: about + contact */
 .about{row-gap:40px;align-items:start}
 .turn{grid-column:1/7;grid-row:span 2;position:relative;min-width:0}
 .turn-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline-offset:4px}
@@ -310,8 +304,6 @@ html.js [data-rise]:not(.is-ready){opacity:0}
   .row .f{grid-column:3;grid-row:1/3}
   .reg-foot .a{grid-column:1/5}
   .reg-foot .e{display:none}
-  .svc{grid-column:1/5}
-  .svc .m{max-width:none;min-height:0}
   .xrow{grid-template-columns:76px minmax(0,1fr);column-gap:14px}
   .xrow .yr{grid-column:1;grid-row:1/4;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
   .xrow .role{grid-column:2;grid-row:1;padding-top:14px}
@@ -369,10 +361,9 @@ html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
       <nav aria-label="Main" class="late">
         <ul>
           <li><a class="inv" href="#works">Works<span class="num" aria-hidden="true">01</span></a></li>
-          <li><a class="inv" href="#services">Services<span class="num" aria-hidden="true">02</span></a></li>
-          <li><a class="inv" href="#experience">Experience<span class="num" aria-hidden="true">03</span></a></li>
-          <li><a class="inv" href="#talks">Talks<span class="num" aria-hidden="true">04</span></a></li>
-          <li><a class="inv" href="#about">About<span class="num" aria-hidden="true">05</span></a></li>
+          <li><a class="inv" href="#experience">Experience<span class="num" aria-hidden="true">02</span></a></li>
+          <li><a class="inv" href="#talks">Talks<span class="num" aria-hidden="true">03</span></a></li>
+          <li><a class="inv" href="#about">About<span class="num" aria-hidden="true">04</span></a></li>
         </ul>
       </nav>
       <button class="menu-btn k" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open>Menu</button>
@@ -388,7 +379,7 @@ html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
   <!-- SHEET 01 · WORKS -->
   <section class="sec wrap" id="works" aria-labelledby="works-title">
     <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">01</span></span><span class="b mute">Register of works</span><span class="c mute num">01 entry</span><span class="e mute num">2026</span></div>
-    <span class="edge k" aria-hidden="true">Sheet 01 / 05</span>
+    <span class="edge k" aria-hidden="true">Sheet 01 / 04</span>
     <div class="head grid">
       <h2 class="d" id="works-title" data-rise>Works</h2>
       <p class="pv">selected, newest first</p>
@@ -402,25 +393,10 @@ html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
     <template id="work-01"><article class="project grid wrap"><h2 class="d">Project 01</h2><dl class="tbl k"><div><dt>Type</dt><dd>Exterior</dd></div><div><dt>Year</dt><dd class="num">2026</dd></div><div><dt>Location</dt><dd>City, Country</dd></div><div><dt>Client</dt><dd>Studio name</dd></div></dl><p class="m">Two or three sentences about the project: the brief, the idea of the light, what the images had to do.</p><div class="shots"><span class="fr" style="--r:16/9" data-ph="Render 16:9"></span><span class="fr" style="--r:4/5" data-ph="Render 4:5"></span><span class="fr" style="--r:4/5" data-ph="Render 4:5"></span></div></article></template>
   </section>
 
-  <!-- SHEET 02 · SERVICES -->
-  <section class="sec wrap" id="services" aria-labelledby="services-title">
-    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">02</span></span><span class="b mute">What I do</span><span class="c mute num">04 entries</span><span class="e mute">Stills and animation</span></div>
-    <span class="edge k" aria-hidden="true">Sheet 02 / 05</span>
-    <div class="head grid">
-      <h2 class="d" id="services-title" data-rise>Services</h2>
-    </div>
-    <ol class="svcs grid">
-      <li class="svc"><span class="k num">01</span><h3 class="m">Exterior visualisation</h3><p class="note">Buildings in their context, from day and dusk studies to final images for competitions, approvals and sales.</p></li>
-      <li class="svc"><span class="k num">02</span><h3 class="m">Interior visualisation</h3><p class="note">Light, material and furniture studies, from early mood images to finished marketing stills.</p></li>
-      <li class="svc"><span class="k num">03</span><h3 class="m">Animation</h3><p class="note">Camera paths and walkthroughs that let a client move through a space before it is built.</p></li>
-      <li class="svc"><span class="k num">04</span><h3 class="m">Art direction</h3><p class="note">References, light, composition and review for a project or a team of visualisers.</p></li>
-    </ol>
-  </section>
-
-  <!-- SHEET 03 · EXPERIENCE -->
+  <!-- SHEET 02 · EXPERIENCE -->
   <section class="sec wrap" id="experience" aria-labelledby="experience-title">
-    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">03</span></span><span class="b mute">Studios</span><span class="c mute num">04 entries</span><span class="e mute num">2019—now</span></div>
-    <span class="edge k" aria-hidden="true">Sheet 03 / 05</span>
+    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">02</span></span><span class="b mute">Studios</span><span class="c mute num">04 entries</span><span class="e mute num">2019—now</span></div>
+    <span class="edge k" aria-hidden="true">Sheet 02 / 04</span>
     <div class="head grid">
       <h2 class="d" id="experience-title" data-rise>Experience</h2>
       <p class="pv">full-time, newest first</p>
@@ -433,10 +409,10 @@ html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
     </ol>
   </section>
 
-  <!-- SHEET 04 · TALKS -->
+  <!-- SHEET 03 · TALKS -->
   <section class="sec wrap" id="talks" aria-labelledby="talks-title">
-    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">04</span></span><span class="b mute">In conversation</span><span class="c mute num">YouTube</span><span class="e mute">@KNJIPODCAST</span></div>
-    <span class="edge k" aria-hidden="true">Sheet 04 / 05</span>
+    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">03</span></span><span class="b mute">In conversation</span><span class="c mute num">YouTube</span><span class="e mute">@KNJIPODCAST</span></div>
+    <span class="edge k" aria-hidden="true">Sheet 03 / 04</span>
     <div class="head grid">
       <h2 class="d" id="talks-title" data-rise>Talks</h2>
       <p class="pv">the podcast</p>
@@ -453,10 +429,10 @@ html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
     </div>
   </section>
 
-  <!-- SHEET 05 · ABOUT + CONTACT -->
+  <!-- SHEET 04 · ABOUT + CONTACT -->
   <section class="sec wrap" id="about" aria-labelledby="about-title">
-    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">05</span></span><span class="b mute">The author</span><span class="c mute">Turntable, 4 views</span><span class="e mute">Tashkent, UZ</span></div>
-    <span class="edge k" aria-hidden="true">Sheet 05 / 05</span>
+    <div class="slug grid k"><span class="a"><i class="cross" aria-hidden="true"></i><span class="num">04</span></span><span class="b mute">The author</span><span class="c mute">Turntable, 4 views</span><span class="e mute">Tashkent, UZ</span></div>
+    <span class="edge k" aria-hidden="true">Sheet 04 / 04</span>
     <div class="head grid">
       <h2 class="d" id="about-title" data-rise>About</h2>
       <p class="pv">pronounced “kenji”</p>
@@ -517,10 +493,9 @@ html.has-ptr,html.has-ptr *,html.has-ptr ::backdrop{cursor:none !important}
     </div>
     <ol>
       <li style="--i:0"><a class="d" href="#works" data-menu-link><span class="k num">01</span>Works</a></li>
-      <li style="--i:1"><a class="d" href="#services" data-menu-link><span class="k num">02</span>Services</a></li>
-      <li style="--i:2"><a class="d" href="#experience" data-menu-link><span class="k num">03</span>Experience</a></li>
-      <li style="--i:3"><a class="d" href="#talks" data-menu-link><span class="k num">04</span>Talks</a></li>
-      <li style="--i:4"><a class="d" href="#about" data-menu-link><span class="k num">05</span>About</a></li>
+      <li style="--i:1"><a class="d" href="#experience" data-menu-link><span class="k num">02</span>Experience</a></li>
+      <li style="--i:2"><a class="d" href="#talks" data-menu-link><span class="k num">03</span>Talks</a></li>
+      <li style="--i:3"><a class="d" href="#about" data-menu-link><span class="k num">04</span>About</a></li>
     </ol>
     <div class="menu-foot k">
       <a href="mailto:ikenji.cg@gmail.com">ikenji.cg@gmail.com</a>
