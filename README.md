@@ -39,6 +39,13 @@
 ## Разделы
 Works, Experience, Talks, About (почта — внутри About, в самом низу листа), под ними блок Elsewhere со ссылками на каналы.
 
+## Страница Talks (`/talks/`)
+Все выпуски KNJI PODCAST на отдельной странице: последний крупно, остальные по годам, обложки с YouTube
+в ксерокс-фильтре (ч/б, контраст, растр). Пункт Talks в меню ведёт сюда, на главной в разделе Talks — кнопка «All episodes».
+Обложки грузятся с `i.ytimg.com` (разрешено в CSP только на этой странице).
+Новый выпуск: добавить строку в начало `tools/talks/episodes.json` (id видео, название, дата, длительность в секундах)
+и пересобрать: `python3 tools/talks/build_podcast.py tools/talks/episodes.json talks/index.html`.
+
 ## Превью ссылки (Open Graph)
 `index.html` содержит og:/twitter: мета-теги и картинку `media/og-cover.png` (1200×630) —
 так ссылка на knji.art выглядит при отправке в Telegram, WhatsApp, Slack и т.п.
