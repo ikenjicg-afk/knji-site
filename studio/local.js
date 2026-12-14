@@ -8,8 +8,8 @@
   var cfg = window.KNJI_APPS || {};
   if (cfg.supabaseUrl && cfg.supabaseAnonKey) return;
 
-  var TABLES = ['projects', 'script_blocks', 'shots', 'assets'];
-  var data = { projects: [], script_blocks: [], shots: [], assets: [] };
+  var TABLES = ['projects', 'script_blocks', 'shots', 'assets', 'elements', 'prompts'];
+  var data = { projects: [], script_blocks: [], shots: [], assets: [], elements: [], prompts: [] };
   var dbp = null;
   function db() {
     if (dbp) return dbp;
@@ -60,8 +60,10 @@
   var DEFAULTS = {
     projects: function () { return { title: 'Без названия', logline: '', format: 'short', created_by: '', created_at: now(), updated_at: now() }; },
     script_blocks: function () { return { kind: 'action', text: '', updated_by: '', updated_at: now() }; },
-    assets: function () { return { kind: 'doc', name: '', path: null, url: null, mime: '', size: 0, note: '', updated_by: '', created_at: now(), updated_at: now() }; },
-    shots: function () { return { scene_id: null, size: '', angle: '', movement: '', lens: '', description: '', duration: '', status: 'plan', image_path: null, updated_by: '', updated_at: now() }; }
+    assets: function () { return { kind: 'doc', name: '', path: null, url: null, mime: '', size: 0, note: '', section: 'files', shot_id: null, element_id: null, is_final: false, updated_by: '', created_at: now(), updated_at: now() }; },
+    elements: function () { return { kind: 'character', name: '', description: '', prompt: '', cover_path: null, updated_by: '', created_at: now(), updated_at: now() }; },
+    prompts: function () { return { kind: 'color', title: '', body: '', updated_by: '', created_at: now(), updated_at: now() }; },
+    shots: function () { return { scene_id: null, size: '', angle: '', movement: '', lens: '', description: '', duration: '', status: 'plan', image_path: null, element_ids: [], updated_by: '', updated_at: now() }; }
   };
 
   function Query(table) { this.t = table; this.op = 'select'; this.filters = []; this.ord = null; this.one = 0; this.ret = false; }
@@ -101,13 +103,23 @@
       data[t] = arr.filter(function (r) { return out.indexOf(r) < 0; });
       var also = [];
       if (t === 'projects') out.forEach(function (p) {
-        ['script_blocks', 'shots', 'assets'].forEach(function (c) {
+        ['script_blocks', 'shots', 'assets', 'elements', 'prompts'].forEach(function (c) {
           var gone = data[c].filter(function (r) { return r.project_id === p.id; });
           data[c] = data[c].filter(function (r) { return r.project_id !== p.id; });
           gone.forEach(function (r) { if (r.image_path) also.push(r.image_path); if (r.path) also.push(r.path); });
           persist(c);
         });
       });
+      if (t === 'shots' || t === 'elements') {
+        var key = t === 'shots' ? 'shot_id' : 'element_id';
+        var gone = data.assets.filter(function (a) { return out.some(function (r) { return r.id === a[key]; }); });
+        if (gone.length) {
+          data.assets = data.assets.filter(function (a) { return gone.indexOf(a) < 0; });
+          gone.forEach(function (a) { if (a.path) also.push(a.path); });
+          persist('assets').then(function () { gone.forEach(function (a) { emit('assets', 'DELETE', null, { id: a.id }); }); });
+        }
+      }
+      if (t === 'elements') data.shots.forEach(function (s) { if (s.element_ids && s.element_ids.some(function (id) { return out.some(function (e) { return e.id === id; }); })) s.element_ids = s.element_ids.filter(function (id) { return !out.some(function (e) { return e.id === id; }); }); });
       if (t === 'script_blocks') data.shots.forEach(function (s) { if (out.some(function (b) { return b.id === s.scene_id; })) s.scene_id = null; });
       if (also.length) storageApi.from('media').remove(also);
       return Promise.all([persist(t), persist('shots')]).then(function () {
