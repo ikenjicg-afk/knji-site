@@ -51,6 +51,11 @@ Works, Experience, Talks, About (почта — внутри About, в само�
 так ссылка на knji.art выглядит при отправке в Telegram, WhatsApp, Slack и т.п.
 Картинка сгенерирована в том же стиле, что и сайт (знак knji, бумага, зерно).
 
+## Студия (`/apps/`)
+knji.art/apps — закрытое рабочее место команды для фильмов и коротких видео: сценарий, шот-лист, раскадровка, файлы.
+Вход по общему паролю, данные в Supabase (проект `knji-studio`). Всё про неё — в [apps/README.md](apps/README.md).
+Страница закрыта от поисковиков (`noindex` и `Disallow` в robots.txt).
+
 ## Ссылки
 - Почта: ikenji.cg@gmail.com
 - Telegram: https://t.me/KNJIPODCAST
