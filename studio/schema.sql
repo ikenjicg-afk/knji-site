@@ -121,6 +121,9 @@ create index if not exists prompts_project on public.prompts(project_id, pos);
 
 -- Кадр: какие ассеты в нём участвуют
 alter table public.shots add column if not exists element_ids uuid[] not null default '{}';
+-- монтаж: обрезка и выбор материала кадра, порядок и обрезка музыки проекта
+alter table public.shots add column if not exists edit jsonb not null default '{}'::jsonb;
+alter table public.projects add column if not exists edit jsonb not null default '{}'::jsonb;
 
 -- Файл может принадлежать разделу библиотеки, кадру (результат рендера) или ассету (референсы)
 alter table public.assets add column if not exists section    text not null default 'files';
