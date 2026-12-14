@@ -4,6 +4,9 @@
 window.KNJI_APPS = {
   supabaseUrl: 'https://vsdizeufheigjegmdlyg.supabase.co',
   supabaseAnonKey: 'sb_publishable_qqjrbMu_FTBd-Q3f9aQo6w_4WTAkdCR', // publishable
+  // true — студия открыта без пароля и имени (правила базы: open.sql). false — вход по паролю команды.
+  open: true,
+
   teamEmail: 'team@knji.art', // общий аккаунт команды; тот же адрес, что в schema.sql
 
   // Только для пробного режима без Supabase (данные в браузере): отпечаток пароля, не сам пароль.

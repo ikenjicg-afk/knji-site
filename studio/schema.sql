@@ -111,6 +111,13 @@ alter table public.script_blocks enable row level security;
 alter table public.shots         enable row level security;
 alter table public.assets        enable row level security;
 
+-- закрываем открытый доступ, если он был включён через open.sql
+drop policy if exists "open" on public.projects;
+drop policy if exists "open" on public.script_blocks;
+drop policy if exists "open" on public.shots;
+drop policy if exists "open" on public.assets;
+drop policy if exists "media open" on storage.objects;
+
 drop policy if exists "team" on public.projects;
 drop policy if exists "team" on public.script_blocks;
 drop policy if exists "team" on public.shots;
