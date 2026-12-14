@@ -58,12 +58,12 @@
   function now() { return new Date().toISOString(); }
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
   var DEFAULTS = {
-    projects: function () { return { title: 'Без названия', logline: '', format: 'short', created_by: '', created_at: now(), updated_at: now() }; },
+    projects: function () { return { title: 'Без названия', logline: '', format: 'short', edit: {}, created_by: '', created_at: now(), updated_at: now() }; },
     script_blocks: function () { return { kind: 'action', text: '', updated_by: '', updated_at: now() }; },
     assets: function () { return { kind: 'doc', name: '', path: null, url: null, mime: '', size: 0, note: '', section: 'files', shot_id: null, element_id: null, is_final: false, updated_by: '', created_at: now(), updated_at: now() }; },
     elements: function () { return { kind: 'character', name: '', description: '', prompt: '', cover_path: null, updated_by: '', created_at: now(), updated_at: now() }; },
     prompts: function () { return { kind: 'color', title: '', body: '', updated_by: '', created_at: now(), updated_at: now() }; },
-    shots: function () { return { scene_id: null, size: '', angle: '', movement: '', lens: '', description: '', duration: '', status: 'plan', image_path: null, element_ids: [], updated_by: '', updated_at: now() }; }
+    shots: function () { return { scene_id: null, size: '', angle: '', movement: '', lens: '', description: '', duration: '', status: 'plan', image_path: null, element_ids: [], edit: {}, updated_by: '', updated_at: now() }; }
   };
 
   function Query(table) { this.t = table; this.op = 'select'; this.filters = []; this.ord = null; this.one = 0; this.ret = false; }
