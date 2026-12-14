@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /apps/
 Disallow: /studio/
+Disallow: /podcaststudio/
 
 Sitemap: https://knji.art/sitemap.xml

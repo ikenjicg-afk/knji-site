@@ -56,6 +56,13 @@ knji.art/studio — закрытое рабочее место команды д
 Вход по общему паролю, данные в Supabase (проект `knji-studio`). Всё про неё — в [studio/README.md](studio/README.md).
 Страница закрыта от поисковиков (`noindex` и `Disallow` в robots.txt).
 
+## Подкаст-студия (`/podcaststudio/`)
+knji.art/podcaststudio — студия для записи KNJI PODCAST вдвоём прямо в браузере: ведущий жмёт «Пригласить гостя»,
+гость открывает ссылку вида `https://knji.art/podcaststudio/#room=…`. Каждый пишет свой звук и камеру у себя,
+файлы гостя докачиваются ведущему; на выходе MP3 (−16 LUFS) и видео с оформлением knji talks; публикация RSS через GitHub.
+Это один самодостаточный файл `podcaststudio/index.html` (PeerJS, lamejs и шрифт встроены). Связь идёт через публичный сервер 0.peerjs.com.
+Страница закрыта от поисковиков (`noindex` и `Disallow` в robots.txt).
+
 ## Ссылки
 - Почта: ikenji.cg@gmail.com
 - Telegram: https://t.me/KNJIPODCAST
