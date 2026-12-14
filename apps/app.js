@@ -95,8 +95,9 @@
       });
     } }, name, pass, h('button', { class: 'btn solid k' }, 'Войти'));
     add(app, h('section', { class: 'gate' },
-      h('h1', { text: 'studio' }),
-      h('p', { class: 'mute' }, 'Сценарий, шот-лист и раскадровка для команды. Вход по паролю команды.'),
+      h('div', { class: 'slug k' }, h('span', { class: 'a' }, h('i', { class: 'cross', 'aria-hidden': 'true' }), 'knji.art'), h('span', { class: 'mute' }, 'Только для команды')),
+      h('h1', { class: 'wm' }, 'knji', h('i', { class: 'pv' }, 'studio')),
+      h('p', { class: 'mute' }, 'Сценарий, шот-лист, раскадровка и файлы. Вход по паролю команды.'),
       form, msg));
     (name.value ? pass : name).focus();
   }
@@ -149,22 +150,29 @@
   function showProjects() {
     crumb(['studio']);
     app.textContent = '';
-    var list = h('div', { class: 'cards' });
+    var list = h('ol', { class: 'reg' });
+    var count = h('span', { class: 'mute num' });
     add(app, h('div', { class: 'head' }, h('h1', { text: 'проекты' }),
-      h('button', { class: 'btn solid k', onclick: newProject }, '+ Новый проект')), list);
+      h('button', { class: 'btn solid k', onclick: newProject }, '+ Новый проект')),
+      h('div', { class: 'slug k' }, h('span', { class: 'a' }, h('i', { class: 'cross', 'aria-hidden': 'true' }), 'Register'), count,
+        h('span', { class: 'mute' }, 'Сценарий · кадры · раскадровка · файлы')), list);
     sb.from('projects').select('*').order('updated_at', { ascending: false }).then(function (r) {
       if (r.error) return fail(r.error);
       if (sb.local) addLocalTools();
       if (!r.data.length) { add(app, h('p', { class: 'empty' }, 'Пока пусто. Создайте первый проект.')); return; }
-      r.data.forEach(function (p) {
-        add(list, h('a', { class: 'card', href: '#/p/' + p.id + '/script' },
+      count.textContent = pad(r.data.length) + (r.data.length === 1 ? ' проект' : r.data.length < 5 ? ' проекта' : ' проектов');
+      r.data.forEach(function (p, i) {
+        add(list, h('li', null, h('a', { class: 'row', href: '#/p/' + p.id + '/script' },
+          h('span', { class: 'no k num', text: pad(i + 1) }),
+          h('span', { class: 'ti' }, h('b', { text: p.title }), p.logline ? h('span', { class: 'mute', text: p.logline }) : null),
           h('span', { class: 'k mute', text: FORMATS[p.format] || p.format }),
-          h('h2', { text: p.title }),
-          h('p', { class: 'mute', text: p.logline || '' }),
-          h('span', { class: 'k mute num', text: new Date(p.updated_at).toLocaleDateString('ru-RU') })));
+          h('span', { class: 'k mute num', text: new Date(p.updated_at).toLocaleDateString('ru-RU') }),
+          h('i', { class: 'cross', 'aria-hidden': 'true' }))));
       });
     });
   }
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
 
   function newProject() {
     ins('projects', { title: 'Новый проект' }).select().single().then(function (r) {
@@ -278,7 +286,9 @@
         return h('button', { class: 'tab k', role: 'tab', 'aria-selected': String(state.tab === t[0]), 'data-tab': t[0],
           onclick: function () { location.hash = '#/p/' + p.id + '/' + t[0]; } }, t[1], h('span', { class: 'n num' }));
       }));
-    add(app, h('div', { class: 'ptitle' }, title, fmt, del), log, tabs, h('div', { id: 'tab' }));
+    add(app, h('div', { class: 'slug k' }, h('span', { class: 'a' }, h('i', { class: 'cross', 'aria-hidden': 'true' }), 'Проект'),
+        h('span', { class: 'mute', id: 'pstat' }), h('span', { class: 'mute num', text: 'с ' + new Date(p.created_at).toLocaleDateString('ru-RU') })),
+      h('div', { class: 'ptitle' }, title, fmt, del), log, tabs, h('div', { id: 'tab' }));
     autosize(log);
     renderTab();
     updateCounts();
@@ -289,6 +299,7 @@
   }
   function updateCounts() {
     var n = { script: scenes().length, shots: state.shots.length, board: state.shots.filter(function (s) { return s.image_path; }).length, files: state.assets.length };
+    var ps = $('#pstat'); if (ps) ps.textContent = [n.script + ' сцен', n.shots + ' кадров', state.assets.length + ' файлов'].join(' · ');
     document.querySelectorAll('.tabs .tab').forEach(function (t) { $('.n', t).textContent = n[t.dataset.tab] || ''; });
   }
   function renderTab() {
@@ -511,7 +522,7 @@
       return h('td', null, el);
     }
     var sceneSel = h('select', { 'aria-label': 'Сцена' }, h('option', { value: '', text: 'Без сцены' }),
-      scenes().map(function (sc, i) { return h('option', { value: sc.id, text: (i + 1) + '. ' + (sc.text || '').slice(0, 40), selected: sc.id === s.scene_id }); }));
+      scenes().map(function (sc, i) { return h('option', { value: sc.id, text: 'Сцена ' + (i + 1), title: (sc.text || '').toUpperCase(), selected: sc.id === s.scene_id }); }));
     sceneSel.addEventListener('change', function () { moveShot(s.id, sceneSel.value || null); });
     var tr = h('tr', { 'data-id': s.id },
       h('td', { class: 'no num', text: shotNo(s), title: 'Перенести в другую сцену' }),
@@ -520,13 +531,14 @@
       field('angle', h('select', null, opt(ANGLES, s.angle))),
       field('movement', h('select', null, opt(MOVES, s.movement))),
       field('lens', h('input', { value: s.lens, placeholder: '35mm', style: { width: '80px' } })),
-      field('description', h('textarea', { rows: 1, value: s.description, placeholder: 'Что в кадре', style: { minWidth: '220px' } })),
+      field('description', h('textarea', { rows: 1, class: 'desc', value: s.description, placeholder: 'Что в кадре', style: { minWidth: '240px' }, oninput: function (e) { autosize(e.target); } })),
       field('duration', h('input', { value: s.duration, inputmode: 'decimal', style: { width: '56px' } })),
       field('status', h('select', { class: 'k st-' + s.status }, Object.keys(STATUS).map(function (k) { return h('option', { value: k, text: STATUS[k], selected: k === s.status }); }))),
       h('td', { style: { whiteSpace: 'nowrap' } }, sceneSel, h('button', { class: 'x', title: 'Удалить кадр', 'aria-label': 'Удалить кадр', text: '×', onclick: function () { delShot(s); } })));
     $('.no', tr).title = 'Номер считается сам: сцена + буква';
-    sceneSel.style.width = '120px';
+    sceneSel.style.width = '104px'; sceneSel.className = 'k';
     setThumb($('.thumb', tr), s.image_path);
+    requestAnimationFrame(function () { autosize($('.desc', tr)); });
     return tr;
   }
 
@@ -629,10 +641,11 @@
           onclick: function () { pickImage(s.id); }, onkeydown: function (e) { if (e.key === 'Enter') pickImage(s.id); } },
           s.image_path ? null : h('span', { class: 'ph k', text: '+ кадр' }));
         setThumb(img, s.image_path);
+        add(img, h('span', { class: 'tag k num', text: shotNo(s) }));
         return h('figure', { class: 'frame', style: { margin: 0 } }, img,
-          h('div', { class: 'meta k' }, h('b', { class: 'num', text: shotNo(s) }),
-            h('span', { class: 'mute', text: [s.size.split(' ·')[0], s.movement].filter(Boolean).join(' · ') }),
-            h('span', { class: 'st-' + s.status, text: STATUS[s.status] })),
+          h('div', { class: 'meta k' },
+            h('span', { class: 'chip st-' + s.status, text: STATUS[s.status] }),
+            h('span', { class: 'mute', text: [s.size.split(' ·')[0], s.angle, s.movement, s.lens && s.lens !== '—' ? s.lens : '', s.duration ? s.duration + ' с' : ''].filter(Boolean).join(' · ') })),
           h('p', { text: s.description || '' }));
       })));
     });

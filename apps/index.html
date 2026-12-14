@@ -123,15 +123,15 @@ code{font-family:var(--mono);font-size:.85em;background:var(--sheet);padding:1px
 .tbl th{text-align:left;font-weight:400;padding:6px 6px;border-bottom:1px solid var(--rule)}
 .tbl td{padding:2px 4px;border-bottom:1px solid var(--rule);vertical-align:top}
 .tbl input,.tbl select,.tbl textarea{width:100%;min-height:32px;border:1px solid transparent;background:none;padding:5px 6px;border-radius:0}
-.tbl textarea{resize:vertical;min-height:32px}
+.tbl textarea{resize:none;min-height:32px;overflow:hidden;line-height:1.35}
 .tbl input:hover,.tbl select:hover,.tbl textarea:hover{border-color:var(--rule)}
 .tbl input:focus,.tbl select:focus,.tbl textarea:focus{outline:none;border-color:var(--ink);background:#fff}
 .tbl .no{width:56px;font-weight:700;padding-top:9px}
 .thumb{display:block;width:96px;aspect-ratio:16/9;border:1px dashed var(--rule);background:var(--sheet) center/cover no-repeat;cursor:pointer;padding:0}
 .thumb:hover{border-color:var(--ink)}
 .st-plan{color:var(--mute)}
-.st-ready{color:#0b5cad}
-.st-shot{color:#1d7a3a}
+.st-ready{color:#1f4fd1}
+.st-shot{color:#1b7a3e}
 .st-cut{color:#b3261e;text-decoration:line-through}
 .addrow{margin-top:8px}
 .tbl-scroll{overflow-x:auto}
@@ -164,9 +164,52 @@ code{font-family:var(--mono);font-size:.85em;background:var(--sheet);padding:1px
 .fname:focus,.note:focus{outline:none;border-color:var(--ink)}
 .note{border:0;border-bottom:1px solid var(--rule);background:none;resize:vertical;padding:2px 0;font-size:.9375rem}
 .local{margin-top:28px;padding-top:12px;border-top:1px solid var(--rule)}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;mix-blend-mode:multiply;opacity:.2;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.52'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cross{position:relative;display:inline-block;width:13px;height:13px;flex:none}
+.cross::before,.cross::after{content:"";position:absolute;background:currentColor}
+.cross::before{left:0;right:0;top:calc(50% - 1px);height:2px}
+.cross::after{top:0;bottom:0;left:calc(50% - 1px);width:2px}
+.bar .home{display:inline-flex;align-items:center;gap:10px}
+.slug{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;white-space:nowrap;border-top:1px solid var(--ink)}
+.slug .a{display:flex;align-items:center;gap:10px}
+.slug > :not(.a){overflow:hidden;text-overflow:ellipsis}
+
+/* register of projects (as on knji.art) */
+.reg{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.reg li{border-bottom:1px solid var(--ink)}
+.reg .row{display:grid;grid-template-columns:56px minmax(0,1fr) 160px 110px 20px;gap:16px;align-items:center;min-height:84px;padding:12px 0;color:inherit;text-decoration:none;transition:background .25s,color .25s,padding .25s}
+.reg .row .no{align-self:stretch;display:flex;align-items:center;border-right:1px solid currentColor}
+.reg .row .ti{display:flex;flex-direction:column;gap:4px;min-width:0}
+.reg .row .ti b{font-size:clamp(1.375rem,1.95vw,1.875rem);line-height:1.05;letter-spacing:-.03em}
+.reg .row .ti .mute{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reg .row .cross{opacity:0;transition:opacity .25s}
+.reg .row:hover,.reg .row:focus-visible{background:var(--ink);color:var(--paper);padding-inline:12px}
+.reg .row:hover .mute,.reg .row:focus-visible .mute{color:rgba(232,230,224,.65)}
+.reg .row:hover .cross{opacity:1;color:var(--amber)}
+.head + .slug{margin-top:4px}
+
+/* gate wordmark */
+.gate .slug{margin-bottom:8px}
+.gate .wm{font-size:clamp(4rem,14vw,7.5rem);line-height:.8;letter-spacing:-.05em;margin:40px 0 44px;position:relative;display:inline-block}
+.gate .wm .pv{position:absolute;right:-.2em;bottom:100%;font-size:.22em;font-style:italic;font-weight:500;letter-spacing:-.02em;color:var(--amber)}
+
+/* status chips + storyboard labels */
+.chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-plan.chip::before{background:transparent;box-shadow:inset 0 0 0 1px currentColor}
+.frame .img{border-color:var(--ink)}
+.frame .img .tag{position:absolute;left:8px;bottom:7px;padding:1px 6px;background:var(--paper);color:var(--ink);font-weight:700;letter-spacing:.06em}
+.frame .meta{flex-direction:column;align-items:flex-start;gap:2px;padding-top:2px}
+.frame .meta .mute{white-space:normal}
+.file .media{border-color:var(--ink)}
+.ptitle select{border:0;border-bottom:1px solid var(--rule);background:transparent;padding:0 22px 0 0}
+#app > .slug:first-child{margin-top:4px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;z-index:50}
 
 @media (max-width:900px){
+  .reg .row{grid-template-columns:40px minmax(0,1fr) 20px;min-height:72px}
+  .reg .row > .k:not(.no){display:none}
   .script-wrap{grid-template-columns:1fr}
   .scenes{display:none}
   .page{padding:24px 16px 48px 16px;font-size:11pt}
@@ -179,8 +222,9 @@ code{font-family:var(--mono);font-size:.85em;background:var(--sheet);padding:1px
 </style>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
 <header class="bar">
-  <a class="home" href="/apps/" data-nav="home">knji</a>
+  <a class="home" href="#/" data-nav="home"><i class="cross" aria-hidden="true"></i>knji</a>
   <div class="crumb k" id="crumb"><span>studio</span></div>
   <div class="who" id="who" hidden>
     <span class="dot" id="live" title="Синхронизация"></span>
