@@ -102,7 +102,8 @@
     (name.value ? pass : name).focus();
   }
 
-  sb.auth.onAuthStateChange(function (event, session) {
+  var OPEN = !!(cfg.open && !sb.local);
+  if (!OPEN) sb.auth.onAuthStateChange(function (event, session) {
     var u = session && session.user;
     if ((u && u.id) === (state.user && state.user.id)) return;
     state.user = u || null;
@@ -752,7 +753,12 @@
   }
 
   // first paint (onAuthStateChange also fires INITIAL_SESSION; boot is idempotent enough)
-  sb.auth.getSession().then(function (r) {
+  if (OPEN) {
+    // open mode: no password, no name — straight in
+    state.user = { id: 'open' }; state.me = { name: myName() };
+    $('#who').hidden = false; $('#logout').hidden = true; $('#me').hidden = true;
+    route();
+  } else sb.auth.getSession().then(function (r) {
     if (!r.data.session) { state.user = null; boot(); }
   });
 })();
