@@ -338,17 +338,21 @@
             <button class="btn" id="btnSetup">Подготовить сайт подкаста</button>
           </div>
           <div class="status" id="setStatus"></div>
+          <label>Свой TURN-сервер (необязательно: если гость в закрытой сети не подключается). Вставьте JSON из Metered или Cloudflare, либо строку «turn:адрес:порт логин пароль»</label><textarea id="sTurn" rows="3" placeholder='[{"urls":"turn:...","username":"...","credential":"..."}]'></textarea>
           <p class="hint">Ссылка для гостя всегда ведёт на knji.art/podcaststudio/. Токен хранится только в этом браузере и уходит только на api.github.com.</p>
         </div>
       </div>
     </div>
   </section>
 </main>
+<button id="tapSound" class="btn primary hidden" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50">Нажмите, чтобы включить звук</button>
 
 <video id="vidMe" class="hiddenvid" muted playsinline></video>
-<video id="vidGuest" class="hiddenvid" playsinline></video>
+<video id="vidGuest" class="hiddenvid" muted playsinline autoplay></video>
+<audio id="audGuest" class="remote" autoplay playsinline></audio>
+<audio id="audHost" class="remote" autoplay playsinline></audio>
 <video id="vidCam2" class="hiddenvid" muted playsinline></video>
-<video id="guestRemote" class="hiddenvid" playsinline></video>
+<video id="guestRemote" class="hiddenvid" muted playsinline autoplay></video>
 <video id="vidGMe" class="hiddenvid" muted playsinline></video>
 
 <script>/* peerjs.min.js */
@@ -391,7 +395,55 @@ const now = () => performance.timeOrigin + performance.now();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const isGuest = /[#&]room=/.test(location.hash);
 /* Свой сигнальный сервер PeerJS (необязательно): localStorage 'ps.peerServer' = {host,port,path,secure} */
-const peerOpts = () => ({ debug: 1, ...LS.get('peerServer', {}) });
+/* Серверы для соединения через любые сети. STUN находит прямой путь, TURN пересылает
+   видео, если прямой путь закрыт (мобильный интернет, офисный Wi-Fi). Свой TURN можно
+   вписать в Настройках, тогда он попадёт и в ссылку для гостя. */
+const DEFAULT_ICE = [
+  { urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] },
+  { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' },
+  { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443?transport=tcp', 'turns:openrelay.metered.ca:443'], username: 'openrelayproject', credential: 'openrelayproject' },
+];
+function parseTurn(txt) {
+  txt = (txt || '').trim(); if (!txt) return [];
+  if (/^[\[{]/.test(txt)) { const j = JSON.parse(txt); const a = Array.isArray(j) ? j : (j.iceServers || [j]); return a.filter((x) => x && x.urls); }
+  // строка вида: turn:host:443 логин пароль
+  const out = [];
+  for (const line of txt.split(/\n+/)) { const [urls, username, credential] = line.trim().split(/\s+/); if (urls) out.push(username ? { urls, username, credential } : { urls }); }
+  return out;
+}
+const b64e = (str) => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64d = (str) => decodeURIComponent(escape(atob(str.replace(/-/g, '+').replace(/_/g, '/'))));
+function customIce() {
+  const h = (location.hash.match(/[#&]ice=([^&]+)/) || [])[1];
+  if (h) { try { return parseTurn(b64d(h)); } catch {} }
+  try { return parseTurn(LS.get('settings', {}).turn); } catch { return []; }
+}
+const peerOpts = () => ({ debug: 1, config: { iceServers: [...customIce(), ...DEFAULT_ICE], iceCandidatePoolSize: 4 }, ...LS.get('peerServer', {}) });
+/* Звук собеседника играет отдельным <audio>: видео остаётся беззвучным и потому всегда
+   запускается, даже на телефоне. Если браузер не дал включить звук сам, включаем по первому касанию. */
+function playAudio(el, stream) {
+  el.srcObject = stream;
+  el.play().then(() => $('#tapSound').classList.add('hidden')).catch(() => $('#tapSound').classList.remove('hidden'));
+}
+function unlockAudio() {
+  for (const el of document.querySelectorAll('audio.remote')) if (el.srcObject && el.paused) el.play().catch(() => {});
+  for (const el of document.querySelectorAll('video.hiddenvid')) if (el.srcObject && el.paused) el.play().catch(() => {});
+  $('#tapSound').classList.add('hidden');
+}
+document.addEventListener('pointerdown', unlockAudio, true);
+/* Следим, что видеосвязь живая: если соединение не установилось или упало, звоним заново. */
+function watchCall(call, onDead) {
+  let deadSince = 0;
+  const iv = setInterval(() => {
+    const pc = call.peerConnection;
+    if (!call.open && !pc) return;
+    const st = pc ? pc.iceConnectionState : 'new';
+    if (st === 'failed' || st === 'disconnected' || st === 'closed') { deadSince = deadSince || now(); if (now() - deadSince > (st === 'failed' ? 1000 : 6000)) { clearInterval(iv); onDead(st); } }
+    else deadSince = 0;
+  }, 1000);
+  call.on('close', () => clearInterval(iv));
+  return iv;
+}
 const roomFromHash = () => (location.hash.match(/room=([\w-]+)/) || [])[1];
 
 /* ============================== Хранилище ============================== */
@@ -1213,46 +1265,75 @@ function attachGuestAudio(stream) {
 
 function setStatus(sel, text, cls) { const el = $(sel); el.textContent = text; el.className = 'status' + (cls ? ' ' + cls : ''); }
 
+function guestLink() {
+  const ice = (LS.get('settings', {}).turn || '').trim();
+  return studioUrl() + '#room=' + host.roomId + (ice ? '&ice=' + b64e(ice) : '');
+}
 function hostCreateRoom() {
-  if (host.peer) return;
-  host.roomId = 'pstudio-' + Math.random().toString(36).slice(2, 10);
-  host.peer = new Peer(host.roomId, peerOpts());
+  if (host.peer && !host.peer.destroyed) return;
+  // одна и та же ссылка живёт между перезагрузками страницы
+  host.roomId = host.roomId || LS.get('roomId', null) || ('pstudio-' + Math.random().toString(36).slice(2, 10));
+  LS.set('roomId', host.roomId);
+  const peer = host.peer = new Peer(host.roomId, peerOpts());
   setStatus('#guestStatus', 'Создаю комнату…');
-  host.peer.on('open', () => {
-    const url = studioUrl() + '#room=' + host.roomId;
-    $('#roomLink').value = url; $('#roomBox').classList.remove('hidden');
-    setStatus('#guestStatus', 'Отправьте ссылку гостю. Ждём подключения…');
+  peer.on('open', () => {
+    host.idTries = 0;
+    $('#roomLink').value = guestLink(); $('#roomBox').classList.remove('hidden');
+    if (!host.conn || !host.conn.open) setStatus('#guestStatus', 'Отправьте ссылку гостю. Ждём подключения…');
   });
-  host.peer.on('disconnected', () => { setTimeout(() => host.peer && !host.peer.destroyed && host.peer.reconnect(), 1500); });
-  host.peer.on('error', (e) => {
-    if (e.type === 'unavailable-id') { host.peer.destroy(); host.peer = null; hostCreateRoom(); return; }
-    console.warn('peer', e);
+  peer.on('disconnected', () => { setTimeout(() => { if (host.peer === peer && !peer.destroyed && peer.disconnected) peer.reconnect(); }, 1500); });
+  peer.on('close', () => { if (host.peer === peer) { host.peer = null; setTimeout(hostCreateRoom, 2000); } });
+  peer.on('error', (e) => {
+    console.warn('peer', e.type, e);
+    if (e.type === 'unavailable-id') {
+      // после перезагрузки сервер ещё минуту помнит старое подключение: ждём, ссылка не меняется
+      host.idTries = (host.idTries || 0) + 1;
+      peer.destroy(); host.peer = null;
+      if (host.idTries > 12) { host.roomId = null; LS.set('roomId', null); host.idTries = 0; setStatus('#guestStatus', 'Комната занята в другой вкладке. Создаю новую ссылку, отправьте её гостю заново.', 'warn'); }
+      else setStatus('#guestStatus', 'Восстанавливаю комнату, ссылка прежняя…', 'warn');
+      setTimeout(hostCreateRoom, 5000);
+      return;
+    }
+    if (e.type === 'network' || e.type === 'server-error' || e.type === 'socket-error' || e.type === 'socket-closed')
+      setStatus('#guestStatus', 'Нет связи с сервером соединений, переподключаюсь…', 'warn');
   });
-  host.peer.on('connection', (c) => {
+  peer.on('connection', (c) => {
     if (host.conn && host.conn !== c) try { host.conn.close(); } catch {}
     host.conn = c;
+    setStatus('#guestStatus', 'Гость подключается…');
+    const slow = setTimeout(() => {
+      if (host.conn === c && !c.open) setStatus('#guestStatus', 'Гость стучится, но соединение не проходит. Попросите его переключиться на другую сеть (Wi-Fi или мобильный интернет) или впишите свой TURN-сервер в Настройках.', 'warn');
+    }, 15000);
     c.on('open', () => {
-      host.lastMsg = now();
+      clearTimeout(slow);
+      host.lastMsg = now(); host.connAt = now();
+      setStatus('#guestStatus', 'Гость на связи, включаю видео…', 'ok');
       c.send({ t: 'state', sid: host.sid, recording: host.recording, paused: host.paused, ...hostView() });
     });
     c.on('data', (m) => { host.lastMsg = now(); hostOnMsg(m); });
     c.on('close', () => { if (host.conn === c) setStatus('#guestStatus', 'Гость отключился, ждём переподключения… Его запись продолжается у него.', 'warn'); });
+    c.on('error', (e) => console.warn('conn', e));
   });
-  host.peer.on('call', (call) => {
+  peer.on('call', (call) => {
     const old = host.call;
     host.call = call;
     if (old) try { old.close(); } catch {}
     if (host.guestSource && !host.compMix) { try { host.guestSource.disconnect(); } catch {} host.guestSource = null; }
     call.answer(host.media.callStream);
     call.on('stream', (s) => {
-      host.remoteStream = s;
+      if (host.call !== call) return;
+      host.remoteStream = s; host.streamAt = now();
       $('#vidGuest').srcObject = s; $('#vidGuest').play().catch(() => {});
+      playAudio($('#audGuest'), s);
       attachGuestAudio(s);
+      setStatus('#guestStatus', `${host.guestName || 'Гость'} в студии.`, 'ok');
     });
+    watchCall(call, () => { if (host.call === call && host.conn && host.conn.open) host.conn.send({ t: 'recall' }); });
     call.on('close', () => {
       if (host.call !== call) return;
-      host.call = null; host.remoteStream = null; $('#vidGuest').srcObject = null;
+      host.call = null; host.remoteStream = null; $('#vidGuest').srcObject = null; $('#audGuest').srcObject = null;
       if (host.guestSource && !host.compMix) { try { host.guestSource.disconnect(); } catch {} host.guestSource = null; host.guestAnalyser = null; }
+      if (host.conn && host.conn.open) host.conn.send({ t: 'recall' });
     });
   });
 }
@@ -1262,6 +1343,7 @@ setInterval(() => {
   if (host.conn && host.conn.open) {
     host.conn.send({ t: 'hb', ...hostView() });
     if (now() - host.lastMsg > 8000) setStatus('#guestStatus', 'Связь с гостем пропала. Его запись продолжается у него, файл докачается.', 'warn');
+    else if (!host.remoteStream && host.connAt && now() - host.connAt > 10000 && now() - (host.recallAt || 0) > 10000) { host.recallAt = now(); host.conn.send({ t: 'recall' }); }
   }
 }, 2000);
 
@@ -1274,7 +1356,7 @@ async function hostOnMsg(m) {
       if (m.name) $('#dGuest').value = m.name;
       if (m.role) $('#dGuestRole').value = m.role;
       if (m.name || m.role) { design.save(); frameDesign = null; }
-      setStatus('#guestStatus', `${m.name || 'Гость'} в студии.`, 'ok');
+      setStatus('#guestStatus', host.remoteStream ? `${m.name || 'Гость'} в студии.` : `${m.name || 'Гость'} на связи, включаю видео…`, 'ok');
       break;
     case 'ping': host.conn.send({ t: 'pong', t0: m.t0, th: now() }); break;
     case 'started': {
@@ -1752,16 +1834,28 @@ async function guestOpenMedia() {
   } catch (e) { setStatus('#gStatus', 'Не удалось включить камеру/микрофон: ' + e.message, 'err'); }
 }
 
+function guestNewPeer() {
+  const peer = guest.peer = new Peer(peerOpts());
+  peer.on('open', () => guestConnect());
+  peer.on('disconnected', () => setTimeout(() => { if (guest.peer === peer && !peer.destroyed && peer.disconnected) peer.reconnect(); }, 1500));
+  peer.on('close', () => { if (guest.peer === peer) { guest.peer = null; setTimeout(guestNewPeer, 2000); } });
+  peer.on('error', (e) => {
+    console.warn('peer', e.type, e);
+    if (e.type === 'peer-unavailable') {
+      setStatus('#gStatus', 'Ведущий ещё не открыл студию. Как только откроет, подключу сам. Страницу не закрывайте.', 'warn');
+      if (guest.conn) { try { guest.conn.close(); } catch {} guest.conn = null; }
+      clearTimeout(guest.reconnectTimer); guest.reconnectTimer = setTimeout(() => { guest.reconnectTimer = null; guestConnect(); }, 3000);
+      return;
+    }
+    scheduleReconnect();
+  });
+}
 function guestJoin() {
   LS.set('guestName', $('#gName').value.trim());
   LS.set('guestRole', $('#gRole').value.trim());
   $('#gJoin').disabled = true;
-  if (!guest.peer) {
-    guest.peer = new Peer(peerOpts());
-    guest.peer.on('open', () => guestConnect());
-    guest.peer.on('disconnected', () => setTimeout(() => guest.peer && !guest.peer.destroyed && guest.peer.reconnect(), 1500));
-    guest.peer.on('error', (e) => { console.warn('peer', e); scheduleReconnect(); });
-  } else guestConnect();
+  unlockAudio();
+  if (!guest.peer || guest.peer.destroyed) guestNewPeer(); else guestConnect();
   setStatus('#gStatus', 'Подключаюсь к ведущему…');
 }
 
@@ -1772,12 +1866,24 @@ function scheduleReconnect() {
 }
 
 function guestConnect() {
-  if (!guest.peer || guest.peer.destroyed) return;
+  if (!guest.peer || guest.peer.destroyed) { guestNewPeer(); return; }
   if (guest.peer.disconnected) { guest.peer.reconnect(); scheduleReconnect(); return; }
+  if (!guest.peer.open) return; // подключимся по событию open
   if (guest.conn) try { guest.conn.close(); } catch {}
   const c = guest.peer.connect(guest.roomId, { reliable: true });
   guest.conn = c;
+  // если за 15 секунд соединение не открылось, пробуем снова и подсказываем про сеть
+  const slow = setTimeout(() => {
+    if (guest.conn !== c || c.open) return;
+    guest.fails = (guest.fails || 0) + 1;
+    try { c.close(); } catch {}
+    guest.conn = null;
+    setStatus('#gStatus', guest.fails >= 2 ? 'Соединение не проходит через эту сеть. Пробую снова. Если не поможет, переключитесь с Wi-Fi на мобильный интернет или наоборот.' : 'Соединение долго не устанавливается, пробую снова…', 'warn');
+    setTimeout(guestConnect, 1000);
+  }, 15000);
   c.on('open', async () => {
+    clearTimeout(slow);
+    guest.fails = 0;
     guest.lastMsg = now();
     setStatus('#gStatus', guest.recording ? 'Связь восстановлена. Запись продолжается.' : 'Вы в студии. Ведущий начнёт запись.', 'ok');
     c.send({ t: 'hello', name: $('#gName').value.trim(), role: $('#gRole').value.trim() });
@@ -1789,16 +1895,26 @@ function guestConnect() {
     pump();
   });
   c.on('data', (m) => { guest.lastMsg = now(); guestOnMsg(m); });
-  c.on('close', () => { if (guest.conn === c) scheduleReconnect(); });
-  c.on('error', () => { if (guest.conn === c) scheduleReconnect(); });
+  c.on('close', () => { clearTimeout(slow); if (guest.conn === c) scheduleReconnect(); });
+  c.on('error', () => { clearTimeout(slow); if (guest.conn === c) scheduleReconnect(); });
 }
 
 function guestCall() {
-  if (!guest.media) return;
+  if (!guest.media || !guest.peer || !guest.peer.open) return;
   if (guest.call) try { guest.call.close(); } catch {}
-  guest.call = guest.peer.call(guest.roomId, guest.media.callStream);
-  guest.call.on('stream', (s) => { $('#guestRemote').srcObject = s; $('#guestRemote').play().catch(() => {}); attachHostLevel(s); });
-  guest.call.on('error', (e) => console.warn('call', e));
+  const call = guest.call = guest.peer.call(guest.roomId, guest.media.callStream);
+  guest.gotStream = false;
+  call.on('stream', (s) => {
+    if (guest.call !== call) return;
+    guest.gotStream = true;
+    $('#guestRemote').srcObject = s; $('#guestRemote').play().catch(() => {});
+    playAudio($('#audHost'), s);
+    attachHostLevel(s);
+  });
+  call.on('error', (e) => console.warn('call', e));
+  watchCall(call, () => { if (guest.call === call && guest.conn && guest.conn.open) guestCall(); });
+  // нет видео за 12 секунд: звоним заново
+  setTimeout(() => { if (guest.call === call && !guest.gotStream && guest.conn && guest.conn.open) guestCall(); }, 12000);
 }
 
 async function guestSyncClock() {
@@ -1829,7 +1945,7 @@ async function guestOnMsg(m) {
       const w = guest.waiters.get(k); if (w) { guest.waiters.delete(k); w(true); }
       break;
     }
-    case 'recall': setTimeout(guestCall, 500); break;
+    case 'recall': if (!guest.recallT) guest.recallT = setTimeout(() => { guest.recallT = null; guestCall(); }, 500); break;
     case 'start': guestStart(m.sid); break;
     case 'pause': if (guest.recording && !guest.paused) { guest.recs.forEach((r) => r.pause()); guest.paused = true; guest.pauseStart = now(); } break;
     case 'resume': if (guest.recording && guest.paused) { guest.recs.forEach((r) => r.resume()); guest.paused = false; guest.pausedAcc += now() - guest.pauseStart; } break;
@@ -1925,7 +2041,7 @@ async function pump() {
 
 /* ============================== GitHub: публикация ============================== */
 const settings = {
-  fields: ['Title', 'Author', 'Email', 'Desc', 'Category', 'Lang', 'Owner', 'Repo', 'Branch', 'Token', 'Site', 'Studio'],
+  fields: ['Title', 'Author', 'Email', 'Desc', 'Category', 'Lang', 'Owner', 'Repo', 'Branch', 'Token', 'Site', 'Studio', 'Turn'],
   get() {
     const s = LS.get('settings', {});
     return { lang: 'ru', branch: 'main', repo: 'podcast', category: 'Society & Culture', ...s };
@@ -2224,7 +2340,11 @@ async function init() {
   $('#btnPause').onclick = hostPause;
   $('#btnStop').onclick = hostStop;
   $('#btnPublish').onclick = publishEpisode;
-  $('#btnSaveSettings').onclick = () => { settings.save(); setStatus('#setStatus', 'Сохранено.', 'ok'); renderFeedUrl(); };
+  $('#btnSaveSettings').onclick = () => {
+    try { parseTurn($('#sTurn').value); } catch { setStatus('#setStatus', 'TURN-сервер: не получилось прочитать, проверьте JSON.', 'err'); return; }
+    settings.save(); setStatus('#setStatus', 'Сохранено.', 'ok'); renderFeedUrl();
+    if (host.roomId && $('#roomLink').value) $('#roomLink').value = guestLink();
+  };
   $('#btnSetup').onclick = setupSite;
   $('#sCover').onchange = async (e) => {
     const f = e.target.files[0]; if (!f) return;
