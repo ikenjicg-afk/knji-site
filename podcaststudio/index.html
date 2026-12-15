@@ -174,6 +174,13 @@
           <div id="resultBody" class="hidden">
             <label>Аудио выпуска (автогромкость, без длинных пауз)</label>
             <audio id="resultAudio" controls></audio>
+            <div id="cleanBox" class="hidden">
+              <label>Итоговое видео из оригиналов камер и чистого звука</label>
+              <div class="status" id="cleanStatus"></div>
+              <div class="progress"><div id="cleanBar"></div></div>
+              <div class="hint">Собирается в реальном времени, пока вкладка открыта и на экране: час записи займёт около часа. Звук и камеры здесь из оригиналов, а не из звонка.</div>
+              <div class="controls"><button class="btn" id="btnClean">Собрать чистое видео</button></div>
+            </div>
             <div id="dlLinks"></div>
             <label>Название выпуска</label>
             <input type="text" id="epTitle">
@@ -432,6 +439,7 @@ const idb = {
       reqP(st.getAll(IDBKeyRange.bound([sid, track, 0], [sid, track, Infinity]))));
     return { blob: new Blob(rows.map((r) => r.blob), { type: type || '' }), count: rows.length, idxs: rows.map((r) => r.idx) };
   },
+  deleteTrack: (sid, track) => tx('chunks', 'readwrite', (st) => st.delete(IDBKeyRange.bound([sid, track, 0], [sid, track, Infinity]))),
   async deleteSession(sid) {
     await tx('chunks', 'readwrite', (st) => st.delete(IDBKeyRange.bound([sid], [sid, []])));
     await tx('sessions', 'readwrite', (st) => st.delete(sid));
@@ -666,7 +674,9 @@ function drawWordmark(ctx, text, x, y, size, color) {
 }
 function initials(name) { return (name || '?').split(/\s+/).filter(Boolean).map((p) => p[0]).join('').slice(0, 2).toUpperCase() || '?'; }
 function hasLiveVideo(video) {
-  return video && video.srcObject && video.videoWidth > 0 && video.srcObject.getVideoTracks().some((t) => t.readyState === 'live' && t.enabled);
+  if (!video || !(video.videoWidth > 0)) return false;
+  if (!video.srcObject) return !!video.src && video.readyState >= 2;   // файл (чистое видео)
+  return video.srcObject.getVideoTracks().some((t) => t.readyState === 'live' && t.enabled);
 }
 /* Видео во весь квадрат, с обрезкой по центру. Без видео: заливка и инициалы. */
 function drawSeat(ctx, video, x, y, size, { name, fill, letter }) {
@@ -1089,9 +1099,15 @@ function hostView() {
   return { design: design.get(), scene: host.scene, breakText: host.breakText, quality: $('#selQuality').value };
 }
 function sendView() { if (host.conn && host.conn.open) host.conn.send({ t: 'view', ...hostView() }); }
+function logScene() {
+  const t = recElapsed();
+  if (t == null || !host.session || !host.session.scenes) return;
+  host.session.scenes.push({ t, scene: host.scene, breakText: host.breakText });
+}
 function setScene(sc) {
   if (!sc || sc === host.scene) return;
   host.sceneFrom = host.scene; host.scene = sc; host.sceneAt = now();
+  logScene();
   sendView();
   document.querySelectorAll('#scenes button[data-scene]').forEach((b) => b.classList.toggle('on', b.dataset.scene === sc));
 }
@@ -1344,9 +1360,12 @@ async function hostStart() {
     new TrackRec(host.sid, 'a', host.media.audioStream, AUDIO_MIMES, { audioBitsPerSecond: 160_000 }),
     new TrackRec(host.sid, 'c', comp, VIDEO_MIMES, { videoBitsPerSecond: vbits, audioBitsPerSecond: 160_000 }),
   ];
+  if (host.media.videoTrack) host.recs.push(new TrackRec(host.sid, 'v', new MediaStream([host.media.videoTrack, host.media.audioTrack]), VIDEO_MIMES, { videoBitsPerSecond: vbits, audioBitsPerSecond: 160_000 }));
   if (offline && host.extra && host.extra.audioStream) host.recs.push(new TrackRec(host.sid, 'ga', host.extra.audioStream, AUDIO_MIMES, { audioBitsPerSecond: 160_000 }));
   if (offline && host.extra && host.extra.videoTrack) host.recs.push(new TrackRec(host.sid, 'gv', new MediaStream([host.extra.videoTrack, host.extra.audioTrack || host.media.audioTrack]), VIDEO_MIMES, { videoBitsPerSecond: vbits, audioBitsPerSecond: 160_000 }));
   host.startT = now(); host.pausedAcc = 0; host.paused = false; host.recording = true;
+  host.session.size = [stage.width, stage.height];
+  host.session.scenes = [{ t: 0, scene: host.scene, breakText: host.breakText }];
   if (host.conn && host.conn.open) host.conn.send({ t: 'start', sid: host.sid, design: d });
   const starts = await Promise.all(host.recs.map((r) => r.start()));
   host.recs.forEach((r, i) => {
@@ -1470,7 +1489,11 @@ async function processSession(sid, usedDesign) {
   };
   add(result.mp3, `${base}.mp3`, 'Аудио MP3');
   const c = sess.tracks.c && await idb.trackBlob(sid, 'c', sess.tracks.c.mime);
-  if (c) add(c.blob, `${base}-video.${extOf(sess.tracks.c.mime)}`, 'Готовое видео с оформлением');
+  const f = sess.tracks.f && await idb.trackBlob(sid, 'f', sess.tracks.f.mime);
+  if (f && f.count) add(f.blob, `${base}-video.${extOf(sess.tracks.f.mime)}`, 'Итоговое видео, чистое');
+  if (c) add(c.blob, `${base}-video-live.${extOf(sess.tracks.c.mime)}`, 'Черновое видео (как шло в эфире)');
+  const hv = sess.tracks.v && await idb.trackBlob(sid, 'v', sess.tracks.v.mime);
+  if (hv && hv.count) add(hv.blob, `${base}-host-camera.${extOf(sess.tracks.v.mime)}`, 'Моя камера (оригинал)');
   if (sess.guest && sess.guest.tracks && sess.guest.tracks.v) {
     const gv = await idb.trackBlob(sid, 'gv', sess.guest.tracks.v.mime);
     if (gv.count) add(gv.blob, `${base}-guest-camera.${extOf(sess.guest.tracks.v.mime)}`, 'Камера гостя (оригинал)');
@@ -1478,6 +1501,194 @@ async function processSession(sid, usedDesign) {
   if (hostA && mine.count) add(mine.blob, `${base}-host-voice.${extOf(hostA.mime || '')}`, 'Мой голос (оригинал)');
   if (guestBlob) add(guestBlob, `${base}-guest-voice.${extOf(sess.guest.tracks.a.mime)}`, 'Голос гостя (оригинал)');
   setStatus('#pubStatus', '');
+  $('#btnClean').onclick = () => startClean(sid, base);
+  $('#btnClean').classList.remove('hidden');
+  if (!(f && f.count)) startClean(sid, base);
+  else { $('#cleanBox').classList.remove('hidden'); $('#btnClean').classList.add('hidden'); setStatus('#cleanStatus', 'Чистое видео уже собрано ✓', 'ok'); $('#cleanBar').style.width = '100%'; }
+}
+
+
+/* ============================== Чистое видео ==============================
+   После записи кадр собирается заново из оригиналов: камера ведущего и камера гостя
+   в полном качестве (записаны у каждого на устройстве) и чистый звук обоих.
+   Сцены и заставка повторяются по журналу, «кто говорит» считается по звуку.
+   Сборка идёт в реальном времени: час записи собирается около часа. */
+const FPS = 30;
+function envelope(x, shift, frames) {
+  const env = new Float32Array(frames), step = SR / FPS;
+  for (let k = 0; k < frames; k++) {
+    const a = Math.floor(k * step) - shift, b = Math.floor((k + 1) * step) - shift;
+    if (b <= 0 || a >= x.length) continue;
+    let s = 0, n = 0;
+    for (let i = Math.max(0, a); i < Math.min(b, x.length); i += 4) { s += x[i] * x[i]; n++; }
+    const db = 10 * Math.log10(s / Math.max(1, n) + 1e-12);
+    env[k] = Math.max(0, Math.min(1, (db + 60) / 60));
+  }
+  return env;
+}
+async function buildVideoAudio(tracks, report) {
+  const dec = [];
+  for (const t of tracks) dec.push({ x: await decodeMono(t.blob), shift: Math.round((t.offset || 0) * SR) });
+  let len = 0;
+  for (const d of dec) len = Math.max(len, d.x.length + Math.max(0, d.shift));
+  const frames = Math.ceil(len / SR * FPS) + 1;
+  const envs = dec.map((d) => envelope(d.x, d.shift, frames));
+  report && report('Свожу чистый звук для видео…', 0.02);
+  await sleep(0);
+  const mix = new Float32Array(len);
+  for (const d of dec) {
+    const g = dec.length > 1 ? gainTo(d.x, -20) : 1;
+    for (let i = 0; i < d.x.length; i++) { const j = i + d.shift; if (j >= 0 && j < len) mix[j] += d.x[i] * g; }
+    d.x = null;
+  }
+  const g = gainTo(mix, -16);
+  for (let i = 0; i < mix.length; i++) mix[i] *= g;
+  limiter(mix, SR, -1);
+  return { y: mix, envs };
+}
+function sceneAt(log, t) {
+  let cur = log[0] || { scene: 'two', breakText: '' }, prev = null;
+  for (const e of log) { if (e.t <= t) { prev = cur; cur = e; } else break; }
+  return { cur, prev };
+}
+function fileVideo(blob) {
+  const v = document.createElement('video');
+  v.className = 'hiddenvid'; v.muted = true; v.playsInline = true; v.preload = 'auto';
+  v.src = URL.createObjectURL(blob);
+  document.body.appendChild(v);
+  return new Promise((res) => {
+    v.onloadeddata = () => res(v);
+    v.onerror = () => res(null);
+    setTimeout(() => res(v.readyState >= 2 ? v : null), 15000);
+  });
+}
+/* Ведём видео за звуком: мелкое расхождение догоняем скоростью, крупное перемоткой. */
+function follow(v, want) {
+  if (!v) return;
+  if (want < 0 || want > v.duration) { if (!v.paused) v.pause(); return; }
+  if (v.paused) { v.currentTime = want; v.play().catch(() => {}); return; }
+  const diff = v.currentTime - want;
+  if (Math.abs(diff) > 0.6) { v.currentTime = want; v.playbackRate = 1; }
+  else v.playbackRate = Math.max(0.9, Math.min(1.1, 1 - diff * 0.5));
+}
+const cleanJobs = {};
+async function renderCleanVideo(sid, report) {
+  if (cleanJobs[sid]) return cleanJobs[sid];
+  cleanJobs[sid] = (async () => {
+    const sess = await idb.getSession(sid);
+    const hostA = sess.tracks.a, hostV = sess.tracks.v;
+    if (!hostA || !hostV) throw new Error('В этой записи нет оригинала камеры ведущего (запись сделана старой версией студии).');
+    const hv = await idb.trackBlob(sid, 'v', hostV.mime);
+    const ha = await idb.trackBlob(sid, 'a', hostA.mime);
+    const gt = sess.guest && sess.guest.tracks || {};
+    const gvb = gt.v ? await idb.trackBlob(sid, 'gv', gt.v.mime) : null;
+    const gab = gt.a ? await idb.trackBlob(sid, 'ga', gt.a.mime) : null;
+    const rel = (ms) => Math.max(-2, Math.min(2, ((ms || hostA.startEpoch) - hostA.startEpoch) / 1000));
+    report('Готовлю чистый звук для видео…', 0);
+    const tracks = [{ blob: ha.blob, offset: 0 }];
+    if (gab && gab.count) tracks.push({ blob: gab.blob, offset: rel(gt.a.startHost) });
+    const { y, envs } = await buildVideoAudio(tracks, report);
+    const dur = y.length / SR;
+
+    const vh = await fileVideo(hv.blob);
+    const vg = gvb && gvb.count ? await fileVideo(gvb.blob) : null;
+    if (!vh) throw new Error('Не получилось открыть запись камеры ведущего.');
+    const hOff = rel(hostV.startEpoch), gOff = vg ? rel(gt.v.startHost) : 0;
+
+    const [W, H] = sess.size || [1920, 1080];
+    // холст должен быть в документе, иначе браузер не отдаёт с него кадры в запись
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    cv.style.cssText = 'position:fixed;left:0;top:0;width:160px;height:90px;opacity:0.01;pointer-events:none;z-index:-1';
+    document.body.appendChild(cv);
+    const cx = cv.getContext('2d', { alpha: false });
+    const ac = new AudioContext();
+    await ac.resume();
+    const buf = ac.createBuffer(1, y.length, SR); buf.copyToChannel(y, 0);
+    const src = ac.createBufferSource(); src.buffer = buf;
+    const dest = ac.createMediaStreamDestination(); src.connect(dest);
+    const stream = new MediaStream([cv.captureStream(FPS).getVideoTracks()[0], dest.stream.getAudioTracks()[0]]);
+    const vbits = H >= 1440 ? 14_000_000 : H >= 1080 ? 8_000_000 : 5_000_000;
+    const rec = new TrackRec(sid, 'f', stream, VIDEO_MIMES, { videoBitsPerSecond: vbits, audioBitsPerSecond: 192_000 });
+    await idb.deleteTrack(sid, 'f');
+
+    const d = { ...sess.design };
+    if (sess.guest && sess.guest.name && !d.guest) d.guest = sess.guest.name;
+    const log = sess.scenes && sess.scenes.length ? sess.scenes : [{ t: 0, scene: 'two', breakText: '' }];
+    const draw = (t) => {
+      const k = Math.min(envs[0].length - 1, Math.floor(t * FPS));
+      const { cur, prev } = sceneAt(log, t);
+      drawStage(cx, W, H, {
+        d, me: { video: vh }, guest: { video: vg, present: !!vg || d.cams === 'two', name: d.guest, role: d.guestRole },
+        meLevel: envs[0][k] || 0, guestLevel: envs[1] ? envs[1][k] : 0, recT: t,
+        scene: cur.scene, from: prev && prev.scene, mix: Math.min(1, (t - cur.t) / 0.35), breakText: cur.breakText,
+      });
+    };
+    // запись стартует, только когда на холсте и в звуке уже что-то идёт
+    const hum = ac.createConstantSource(); hum.offset.value = 0; hum.connect(dest); hum.start();
+    const preroll = () => draw(0);
+    tickHandlers.add(preroll);
+    await rec.start();
+    tickHandlers.delete(preroll);
+    const t0 = ac.currentTime + 0.05;
+    src.start(t0);
+    await new Promise((resolve) => {
+      const tick = () => {
+        const t = ac.currentTime - t0;
+        if (t >= dur) { tickHandlers.delete(tick); resolve(); return; }
+        if (t >= 0) {
+          follow(vh, t - hOff); follow(vg, t - gOff);
+          draw(t);
+          report(`Собираю чистое видео: ${fmtTime(t)} из ${fmtTime(dur)}`, t / dur);
+        }
+      };
+      tickHandlers.add(tick);
+    });
+    const count = await rec.stop();
+    [vh, vg].forEach((v) => { if (v) { v.pause(); URL.revokeObjectURL(v.src); v.remove(); } });
+    ac.close(); cv.remove();
+    const s2 = await idb.getSession(sid);
+    s2.tracks.f = { mime: rec.mime, count, startEpoch: 0 };
+    await idb.putSession(s2);
+    return idb.trackBlob(sid, 'f', rec.mime);
+  })();
+  try { return await cleanJobs[sid]; } finally { delete cleanJobs[sid]; }
+}
+/* Чистое видео можно собрать, когда у ведущего есть все файлы гостя. */
+async function cleanReady(sid) {
+  const sess = await idb.getSession(sid);
+  if (!sess || !sess.tracks.v) return { ok: false, why: 'old' };
+  if (sess.role !== 'host' || !sess.guest) return { ok: true };
+  const live = host.session && host.session.id === sid ? host.session : sess;
+  const p = guestProgress(live);
+  return p && p.done ? { ok: true } : { ok: false, why: 'wait', p };
+}
+async function startClean(sid, base) {
+  const box = $('#cleanBox'), btn = $('#btnClean');
+  box.classList.remove('hidden');
+  const report = (t, p) => { setStatus('#cleanStatus', t); $('#cleanBar').style.width = Math.round((p || 0) * 100) + '%'; };
+  const r = await cleanReady(sid);
+  if (!r.ok) {
+    if (r.why === 'old') { report('Эта запись сделана до появления чистого видео: есть только живая версия.'); btn.classList.add('hidden'); return; }
+    report(r.p ? `Ждём файлы гостя: ${Math.floor(r.p.have / r.p.need * 100)}%. Чистое видео начнёт собираться само.` : 'Ждём файлы гостя. Чистое видео начнёт собираться само.');
+    clearTimeout(startClean.timer);
+    startClean.timer = setTimeout(() => startClean(sid, base), 3000);
+    return;
+  }
+  btn.classList.add('hidden');
+  try {
+    const res = await renderCleanVideo(sid, report);
+    report('Чистое видео готово ✓', 1);
+    setStatus('#cleanStatus', 'Чистое видео готово ✓', 'ok');
+    const a = document.createElement('a'); a.className = 'dl'; a.href = URL.createObjectURL(res.blob);
+    a.download = `${base}-video.${extOf(res.blob.type || '')}`;
+    a.textContent = `⬇ Итоговое видео, чистое (${(res.blob.size / 1e6).toFixed(1)} МБ)`;
+    $('#dlLinks').prepend(a);
+  } catch (e) {
+    console.error(e);
+    report('Чистое видео не собралось: ' + e.message, 0);
+    setStatus('#cleanStatus', 'Чистое видео не собралось: ' + e.message, 'err');
+    btn.classList.remove('hidden');
+  }
 }
 
 /* ============================== Гость ============================== */
@@ -2025,7 +2236,7 @@ async function init() {
   tickHandlers.add(hostFrame);
   $('#scenes').addEventListener('click', (e) => { const b = e.target.closest('button[data-scene]'); if (b) setScene(b.dataset.scene); });
   $('#breakText').addEventListener('input', (e) => { host.breakText = e.target.value; });
-  $('#breakText').addEventListener('change', sendView);
+  $('#breakText').addEventListener('change', () => { if (host.scene === 'break') logScene(); sendView(); });
   $('#selQuality').addEventListener('change', sendView);
   document.querySelectorAll('#page-studio input, #page-studio select').forEach((el) => el.addEventListener('change', sendView));
   // горячие клавиши 1–4, когда курсор не в поле ввода
